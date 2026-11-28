@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#10243a">
+<meta name="theme-color" content="#087fdf">
 <meta name="description" content="مسار لإدارة الطرود ونقاط الاستلام والتسليم">
 <link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" type="image/svg+xml" href="./icons/masar.svg">
+<link rel="icon" type="image/png" href="./icons/masar-192.png">
+<link rel="apple-touch-icon" href="./icons/masar-192.png">
 <title>مسار | نظام إدارة التوزيع</title>
 <style>
 :root{--navy:#10243a;--navy2:#1a3855;--teal:#16a6a1;--mint:#e5f7f4;--gold:#efb957;--ink:#1b2d40;--muted:#758599;--bg:#f2f5f8;--line:#e4eaf0;--white:#fff;--green:#19846c;--greenbg:#e6f6ef;--red:#bd4b52;--redbg:#fff0f0;--amber:#9a681c;--amberbg:#fff4df;--shadow:0 12px 35px #10243a0d}
@@ -961,11 +962,11 @@ function renderNav() {
   let items;
   if(profile.role==="operator")items=[["dashboard","⌂","الرئيسية"],["parcels","▣","الطرود"],["accounts","▤","الحسابات"],["more","☷","المزيد"]];
   else if(profile.role==="pickup_point")items=[["dashboard","⌂","الرئيسية"],["parcels","▣","الطرود"],["delivery","✓","التسليم"],["more","☷","المزيد"]];
-  else items=[["dashboard","⌂","الرئيسية"],["parcels","▣","طرودي"],["more","☷","المزيد"],["settings","⚙","حسابي"]];
+  else items=[["dashboard","⌂","الرئيسية"],["parcels","▣","طرودي"],["more","☷","المزيد"],["logout","⇥","خروج"]];
   items.forEach(x=>{
     const b=el("button",null,"bottom-item");b.type="button";
     b.classList.toggle("active",page===x[0]||(x[0]==="more"&&["network","drivers","events","settings","add"].includes(page)));
-    b.append(el("span",x[1]),el("span",x[2]));b.addEventListener("click",()=>go(x[0]));bottom.appendChild(b);
+    b.append(el("span",x[1]),el("span",x[2]));b.addEventListener("click",()=>x[0]==="logout"?signOut():go(x[0]));bottom.appendChild(b);
   });
 }
 
@@ -1058,8 +1059,7 @@ function renderDashboard(root) {
   ];
   else items=[
     ["طرودي","الطرود المكلف بها","▣","parcels"],
-    ["سجل الحركة","حالات الطرود","◷","events"],
-    ["حسابي","بيانات السائق","♙","more"]
+    ["متابعة الشحنات","حالات الطرود","◷","parcels"]
   ];
   items.forEach(x=>grid.appendChild(masarMenuTile(x[0],x[1],x[2],x[3])));
   if(role==="operator")grid.appendChild(masarMenuTile("إضافة طرد","تسجيل شحنة جديدة","＋","add"));
@@ -1189,14 +1189,23 @@ function renderDeliverySuccess(root) {
 }
 
 function renderMore(root) {
-  root.appendChild(pageHead("المزيد من الخدمات","إدارة مسار","الأدوات والصفحات المتاحة حسب صلاحية حسابك."));
+  root.appendChild(pageHead("المزيد من الخدمات","إدارة مسار","الأدوات المتاحة لحسابك."));
   const grid=el("div",null,"quick-grid");
-  const pages=navItems().filter(x=>!["dashboard","parcels","delivery","accounts"].includes(x[0]));
-  const all=pages.concat(profile.role==="operator"?[["إضافة طرد","＋","تسجيل شحنة جديدة","add"]]:[]);
-  all.forEach(x=>grid.appendChild(masarMenuTile(x[2]||x[2],x[3]||"",x[1]||"◈",x[0])));
   if(profile.role==="operator"){
-    [["إدارة التجار والنقاط","⌖","network"],["إدارة السائقين","♙","drivers"],["سجل الأحداث","◷","events"],["الإعدادات","⚙","settings"]]
-      .forEach(x=>grid.appendChild(masarMenuTile(x[0],"",""+x[1],x[2])));
+    [
+      ["إضافة طرد","تسجيل شحنة جديدة","＋","add"],
+      ["التجار والنقاط","إدارة شبكة الاستلام","⌖","network"],
+      ["السائقون","فريق التوصيل","♙","drivers"],
+      ["سجل الأحداث","تدقيق حركة الطرود","◷","events"],
+      ["الإعدادات","العمولة والصلاحيات","⚙","settings"]
+    ].forEach(x=>grid.appendChild(masarMenuTile(x[0],x[1],x[2],x[3])));
+  } else if(profile.role==="pickup_point"){
+    grid.appendChild(masarMenuTile("كشف الحساب","العمولات والتسويات","◫","accounts"));
+    grid.appendChild(masarMenuTile("تأكيد التسليم","التحقق من الرمز","✓","delivery"));
+  } else {
+    grid.appendChild(masarMenuTile("طرودي","الطرود المكلف بها","▣","parcels"));
+    const note=el("div","عند وصول الطرد إلى نقطة الاستلام، سجّل حالة الوصول من صفحة الطرود. لا تعتمد التسليم بنفسك.","notice");
+    root.appendChild(note);
   }
   root.appendChild(grid);
   root.appendChild(el("div","مسار — من المرسل إلى المستلم، كل طرد له مسار معلوم.","notice"));
