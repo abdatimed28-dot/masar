@@ -1,5 +1,5 @@
 "use strict";
-const CACHE_NAME = "masar-shell-v1";
+const CACHE_NAME = "masar-shell-v2";
 const APP_FILES = ["./", "./index.html", "./manifest.webmanifest", "./icons/masar.svg"];
 
 self.addEventListener("install", event => {
