@@ -1,0 +1,11 @@
+{
+  "appId": "com.masar.parcels",
+  "appName": "مسار",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "backgroundColor": "#F3F8FD"
+  }
+}

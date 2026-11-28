@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2=".9" y2="1"><stop offset="0" stop-color="#28C5F5"/><stop offset=".48" stop-color="#078FE8"/><stop offset="1" stop-color="#0759B8"/></linearGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF0A8"/><stop offset=".48" stop-color="#FFC94E"/><stop offset="1" stop-color="#E9A51C"/></linearGradient>
+<linearGradient id="road" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EAF7FF"/></linearGradient>
+</defs>
+<rect width="512" height="512" rx="112" fill="url(#bg)"/>
+<path d="M0 340C105 285 170 300 244 335S408 388 512 330V512H0Z" fill="#056CCB" opacity=".22"/>
+<path d="M365 63c-39 0-70 31-70 70 0 54 70 123 70 123s70-69 70-123c0-39-31-70-70-70Z" fill="#fff"/>
+<circle cx="365" cy="133" r="27" fill="#0B91E8"/>
+<path d="M91 183 182 137 290 177 195 228Z" fill="#FFF0B5"/>
+<path d="M91 183 195 228 195 322 91 272Z" fill="url(#gold)"/>
+<path d="M195 228 290 177 290 272 195 322Z" fill="#EBAA25"/>
+<path d="M168 144 213 160 117 207 91 183Z" fill="#fff" opacity=".75"/>
+<path d="M195 228V322" stroke="#FFF3C5" stroke-width="12" opacity=".95"/>
+<path d="M195 228 290 177" stroke="#FFF0BC" stroke-width="10" opacity=".92"/>
+<path d="M213 160V220" stroke="#fff" stroke-width="13" opacity=".9"/>
+<path d="M213 160 257 176 257 203" fill="none" stroke="#fff" stroke-width="12" stroke-linejoin="round" opacity=".9"/>
+<path d="M31 418C64 358 99 318 148 296 199 273 248 280 295 307 344 335 376 375 482 369" fill="none" stroke="#E7AC31" stroke-width="58" stroke-linecap="round"/>
+<path d="M31 405C64 345 99 305 148 283 199 260 248 267 295 294 344 322 376 362 482 356" fill="none" stroke="url(#road)" stroke-width="50" stroke-linecap="round"/>
+<path d="M34 405C68 346 104 309 151 289 199 269 246 276 290 301 337 328 373 363 475 356" fill="none" stroke="#0A84D9" stroke-width="6" stroke-linecap="round" stroke-dasharray="19 22" opacity=".9"/>
+<text x="256" y="475" text-anchor="middle" direction="rtl" font-family="Noto Sans Arabic, Arial, sans-serif" font-size="69" font-weight="800" fill="#fff">مسار</text>
+</svg>
