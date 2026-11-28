@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#10243a">
 <meta name="description" content="مسار لإدارة الطرود ونقاط الاستلام والتسليم في موريتانيا">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="./icons/masar.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>مسار | إدارة الطرود ونقاط الاستلام</title>
 <style>
 :root{--navy:#10243a;--navy2:#17344f;--teal:#16a6a1;--teal2:#dff5f2;--gold:#f1b95b;--ink:#17283a;--muted:#718096;--bg:#f3f6f9;--line:#e5ebf0;--white:#fff;--red:#c84b52;--redbg:#fff0f0;--green:#21866f;--greenbg:#e8f7f1;--shadow:0 12px 32px rgba(20,45,68,.07)}
@@ -280,6 +284,7 @@ function renderSettings(root){
 $("navigation").addEventListener("click",e=>{const b=e.target.closest("[data-page]");if(b)go(b.dataset.page);});
 $("today").textContent=new Intl.DateTimeFormat("ar-MR",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(new Date());
 loadState();render();
+if("serviceWorker" in navigator){navigator.serviceWorker.register("./sw.js").catch(()=>{});}
 </script>
 </body>
 </html>
