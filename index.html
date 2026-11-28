@@ -21,6 +21,235 @@
 .metricline{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #edf1f4;font-size:11px}.metricline:last-child{border:0}.metricline b{color:var(--navy)}
 @media(max-width:1000px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:1fr}.layout{grid-template-columns:200px minmax(0,1fr)}.main{padding:22px 18px 40px}}
 @media(max-width:700px){.topbar{height:60px;padding:0 13px}.brandmark{width:35px;height:35px;border-radius:11px;font-size:20px}.brand h1{font-size:15px}.brand small{font-size:9px}.user-chip{display:none}.top-btn{padding:7px 9px;font-size:10px}.layout{display:block;min-height:calc(100vh - 60px)}.side{position:sticky;top:60px;z-index:20;padding:7px 8px;border:0;border-bottom:1px solid var(--line);overflow:auto;white-space:nowrap}.side-label,.side-note{display:none}.nav{display:flex;gap:4px}.nav button{padding:8px 10px;font-size:10px;gap:6px;flex:0 0 auto}.nav-ico{width:auto;font-size:14px}.main{padding:18px 12px 35px}.page-head h2{font-size:21px}.page-head p{font-size:11px}.panel{padding:13px;border-radius:13px}.stat{padding:12px;border-radius:12px}.stat strong{font-size:23px}.stat-top{font-size:10px}.stat-icon{width:28px;height:28px}.formgrid,.entity-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.actions .btn{flex:1}.rowtools{width:100%}.rowtools .search{flex:1;min-width:130px}.info-grid{grid-template-columns:1fr 1fr}.toast{left:11px;bottom:12px}}
+
+/* Approved Masar interface — rebuilt from the user's six-screen reference */
+:root{
+ --navy:#0756a7;--navy2:#0b70c7;--teal:#0789e8;--mint:#e7f4ff;--gold:#f2bd45;
+ --ink:#17324d;--muted:#71849a;--bg:#f2f7fd;--line:#dceafa;--white:#fff;
+ --green:#16855f;--greenbg:#e7f7ef;--red:#bd4b52;--redbg:#fff0f0;
+ --amber:#95651b;--amberbg:#fff4dc;--shadow:0 14px 38px #0756a714
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
+#screen{min-height:100dvh}
+.topbar{height:74px;background:linear-gradient(112deg,#15a9f2 0%,#087fdf 48%,#0757b1 100%);padding:0 22px;box-shadow:0 5px 20px #0756a72b}
+.brand{gap:12px}
+.brandmark{width:46px;height:46px;min-width:46px;border-radius:14px;background:url("./icons/masar-192.png") center/cover no-repeat!important;color:transparent!important;font-size:0!important;box-shadow:0 4px 12px #034c9638;overflow:hidden}
+.brand h1{font-size:19px;font-weight:900;letter-spacing:.1px}
+.brand small{color:#e0f2ff;font-size:10px}
+.top-actions{gap:8px}
+.user-chip{color:#fff;border-color:#ffffff4d;background:#ffffff14}
+.top-btn{background:#ffffff18;border:1px solid #ffffff4d;color:#fff;border-radius:12px;padding:9px 12px;font-size:11px;transition:.18s}
+.top-btn:hover{background:#ffffff2d;transform:translateY(-1px)}
+.layout{max-width:1440px;grid-template-columns:218px minmax(0,1fr);min-height:calc(100dvh - 74px)}
+.side{background:#fff;border-left:1px solid var(--line);padding:20px 12px}
+.side-label{color:#91a2b3;font-size:10px}
+.nav{gap:6px}
+.nav button{border-radius:12px;color:#536d86;padding:12px 13px;transition:background .18s,color .18s,transform .18s}
+.nav button:hover{background:#eff7ff;color:#0876ca;transform:translateX(-2px)}
+.nav button.active{background:#e4f3ff;color:#0877cc;box-shadow:inset 0 0 0 1px #c9e5fb}
+.nav button.active .nav-ico{color:#087bd5}
+.nav-ico{font-size:18px}
+.side-note{background:#f1f7fd;color:#7890a7;border:1px solid #e1eef9;border-radius:13px}
+.side-note strong{color:#0756a7}
+.main{padding:25px 26px 42px;min-width:0}
+.page-head{align-items:center;margin-bottom:18px}
+.page-head .eyebrow{color:#0b8be2;font-size:10px;font-weight:900;letter-spacing:.35px}
+.page-head h2{color:#0a3966;font-size:23px;font-weight:900}
+.page-head p{color:#748ba1;font-size:12px;margin-top:5px}
+.btn{border-radius:12px;padding:10px 14px;font-weight:800;transition:transform .16s,box-shadow .16s,filter .16s}
+.btn:active{transform:scale(.975)}
+.primary{background:linear-gradient(135deg,#14a7f2,#0879d5 62%,#075cb8);color:#fff;box-shadow:0 6px 15px #087bd82b}
+.primary:hover{filter:brightness(1.04);box-shadow:0 9px 20px #087bd83b;transform:translateY(-1px)}
+.dark{background:linear-gradient(135deg,#0879cc,#0754a6);color:white}
+.soft{background:#e7f4ff;color:#086bb9;border:1px solid #d4eaff}
+.outline{background:#fff;border:1px solid #d9e8f6;color:#45617d}
+.outline:hover{background:#f5faff;border-color:#a9d4f7}
+.danger{background:#fff0f0;color:#b33c48}
+.stat,.panel{background:#fff;border:1px solid #e0edf8;border-radius:17px;box-shadow:0 5px 18px #0b57900a}
+.panel{padding:17px;margin-bottom:15px}
+.panel-head h3{color:#0a3966;font-size:14px;font-weight:900}
+.panel-head small{color:#7890a7}
+.stat{padding:15px}
+.stat strong{color:#0756a7;font-size:25px}
+.stat-icon{background:#e8f4ff;color:#087bd5}
+.bar{background:#eaf2f9}.bar i{background:linear-gradient(90deg,#22b7f1,#0876d4)}
+th{background:#f1f7fd;color:#64819b}
+td{color:#415b75}
+tbody tr:hover{background:#f7fbff}
+.ref{color:#0864b5}
+.field label{color:#3d5a76}
+.field input,.field select,.field textarea,.search{
+ border-color:#d7e6f4;background:#fbfdff;color:#18334f;border-radius:11px;
+ transition:border-color .18s,box-shadow .18s,background .18s
+}
+.field input:focus,.field select:focus,.field textarea:focus,.search:focus{
+ border-color:#1598e8;box-shadow:0 0 0 3px #1598e81c;background:#fff
+}
+.codebox{background:#f0f8ff;border-color:#b8dcf8;color:#075cab}
+.info{border-color:#dfebf7;background:#fbfdff}
+.notice{border-color:#f0dfb7;background:#fff9e9;color:#84601c;border-radius:12px}
+.notice.green{background:#edfaf3;border-color:#cdebdc;color:#27785f}
+.notice.red{background:#fff1f1;border-color:#f1d3d3;color:#9d4248}
+.toast{background:#07549e;box-shadow:0 10px 26px #052f5940;border-radius:13px}
+
+/* Sign-in screen from the approved reference */
+.masar-login{min-height:100dvh;display:flex;flex-direction:column;align-items:center;background:#f2f7fd;padding:0 15px 28px;overflow:hidden}
+.masar-login-hero{width:calc(100% + 30px);min-height:300px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:24px 15px 45px;text-align:center;color:white;background:linear-gradient(180deg,#0876d8 0%,#35a9ed 72%,#8bd2f4 100%)}
+.masar-login-hero:before{content:"";position:absolute;left:-8%;right:-8%;bottom:-37px;height:82px;background:#f2f7fd;border-radius:50% 50% 0 0/44% 44% 0 0;z-index:1}
+.masar-login-hero:after{content:"";position:absolute;left:-12%;right:-12%;bottom:16px;height:13px;background:linear-gradient(90deg,#e5a92a,#f6d275,#e7ad37);border-radius:50%;transform:rotate(-4deg);opacity:.95}
+.login-logo{width:104px;height:104px;border-radius:27px;object-fit:cover;box-shadow:0 12px 28px #003c7d45;border:3px solid #ffffff70;position:relative;z-index:2}
+.login-brand{font-size:27px;font-weight:950;margin:8px 0 0;color:white;position:relative;z-index:2;text-shadow:0 2px 8px #064e9633}
+.login-tagline{font-size:12px;line-height:1.8;color:#f5fbff;margin:3px 0 0;position:relative;z-index:2}
+.login-sheet{position:relative;z-index:3;width:min(440px,100%);margin-top:-23px;padding:23px 20px 20px;background:#fff;border:1px solid #dfebf8;border-radius:25px;box-shadow:0 14px 38px #14558b20}
+.login-sheet h2{text-align:center;color:#0a315a;font-size:19px;font-weight:950;margin:0 0 18px}
+.login-sheet .field{margin-bottom:12px}
+.login-sheet .field label{font-size:11px;font-weight:850}
+.login-sheet .field input{height:48px;padding:12px 14px;background:#fbfdff;border:1px solid #d7e6f4;border-radius:13px}
+.login-submit{width:100%;height:50px;font-size:14px;margin-top:5px;border-radius:14px}
+.login-forgot{width:100%;border:0;background:none;color:#234e7b;font-size:11px;font-weight:800;padding:13px 5px 3px}
+.login-foot{font-size:10px;line-height:1.9;color:#8a9db0;text-align:center;margin-top:13px}
+.login-secure{display:flex;justify-content:center;align-items:center;gap:6px;color:#13835e;font-size:10px;margin-top:13px}
+
+/* Main dashboard: greeting, blue metric strip, six shortcut cards */
+.masar-greeting{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 17px}
+.greeting-copy h2{font-size:22px;color:#092f58;margin:0;font-weight:950}
+.greeting-copy p{font-size:11px;color:#7890a7;margin:6px 0 0}
+.greeting-user{width:46px;height:46px;min-width:46px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#e7f5ff,#cceaff);border:2px solid white;box-shadow:0 3px 12px #0756a71d;color:#0869bd;font-size:16px;font-weight:950}
+.role-pill{display:inline-flex;margin-top:9px;background:#fff1c8;color:#9a6a15;border:1px solid #f4dda0;border-radius:30px;padding:5px 10px;font-size:10px;font-weight:900}
+.metrics-card{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:linear-gradient(135deg,#0863bd 0%,#087fdf 58%,#0864c3 100%);border-radius:18px;padding:16px 8px;color:#fff;box-shadow:0 9px 23px #0759b52e;margin-bottom:19px;overflow:hidden}
+.metric-cell{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center;padding:2px 4px;position:relative}
+.metric-cell+.metric-cell:before{content:"";position:absolute;right:0;top:8px;bottom:8px;width:1px;background:#ffffff3d}
+.metric-icon{font-size:22px;color:white;line-height:1.1}
+.metric-number{font-size:22px;font-weight:950;line-height:1.15;color:white}
+.metric-label{font-size:10px;color:#e7f5ff}
+.quick-section-title{display:flex;align-items:center;justify-content:space-between;margin:0 2px 10px}
+.quick-section-title h3{font-size:14px;color:#123d66;margin:0;font-weight:950}
+.quick-section-title small{font-size:10px;color:#8aa0b4}
+.quick-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.menu-tile{min-height:108px;border:1px solid #dfebf7;background:#fff;border-radius:16px;padding:12px 7px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;box-shadow:0 4px 14px #0b57900a;transition:transform .16s,box-shadow .16s,border-color .16s}
+.menu-tile:hover{transform:translateY(-2px);border-color:#b9dcf7;box-shadow:0 9px 19px #0b579018}
+.menu-tile:active{transform:scale(.97)}
+.tile-icon{width:40px;height:40px;border-radius:13px;background:#e9f5ff;color:#087bd5;display:grid;place-items:center;font-size:21px;font-weight:900}
+.menu-tile:nth-child(3n+2) .tile-icon{background:#eff7ff;color:#096abf}
+.menu-tile:nth-child(3n) .tile-icon{background:#fff5dc;color:#bb841a}
+.tile-title{font-size:11px;font-weight:900;color:#173a5f;text-align:center;line-height:1.35}
+.tile-caption{font-size:9px;color:#91a2b2;text-align:center}
+.section-panel{background:#fff;border:1px solid #e0edf8;border-radius:17px;padding:15px;margin-bottom:14px}
+.section-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px}
+.section-heading h3{font-size:14px;color:#0a3966;margin:0;font-weight:950}
+.section-heading button{border:0;background:none;color:#087bd5;font-size:10px;font-weight:900}
+.parcel-stack{display:grid;gap:9px}
+.parcel-card{width:100%;border:1px solid #e3edf7;background:#fff;border-radius:14px;padding:12px;text-align:right;display:grid;gap:8px;transition:.16s}
+.parcel-card:hover{border-color:#b8daf5;background:#fbfdff;transform:translateY(-1px)}
+.parcel-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.parcel-ref{font-size:12px;font-weight:950;color:#075eae;direction:ltr}
+.parcel-card-main{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.parcel-recipient{font-size:12px;font-weight:900;color:#193c60}
+.parcel-meta{font-size:10px;color:#8498ac;line-height:1.7}
+.parcel-card-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid #eef3f8;padding-top:8px;font-size:10px;color:#8094a8}
+.empty-state{background:#f8fbfe;border:1px dashed #cbdced;padding:20px;border-radius:14px;text-align:center;color:#8aa0b4;font-size:11px}
+
+/* Parcel detail, tracking timeline and explicit GPS availability */
+.detail-ref-card{background:#fff;border:1px solid #dfebf7;border-radius:18px;padding:17px;margin-bottom:14px;text-align:center;box-shadow:0 6px 18px #0756a70c}
+.detail-reference{font-size:21px;font-weight:950;letter-spacing:.1px;color:#102f54;direction:ltr}
+.detail-timeline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:17px 0 8px;position:relative}
+.timeline-step{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;position:relative;z-index:1}
+.timeline-dot{width:29px;height:29px;border-radius:50%;display:grid;place-items:center;background:#eaf1f7;color:#92a5b6;border:2px solid white;box-shadow:0 0 0 1px #dbe7f1;font-size:13px}
+.timeline-step.done .timeline-dot{background:#087fdf;color:white;box-shadow:0 0 0 3px #d8edff}
+.timeline-step.current .timeline-dot{background:#16a978;color:white;box-shadow:0 0 0 4px #d8f5e9}
+.timeline-name{font-size:9px;color:#7189a0;font-weight:800;line-height:1.35}
+.timeline-time{font-size:8px;color:#9aabba}
+.info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}
+.info{border-radius:12px;padding:11px;background:#fbfdff}
+.info small{font-size:9px;color:#8799aa}
+.info b{font-size:11px;color:#173c62}
+.route-preview{height:138px;position:relative;overflow:hidden;border-radius:15px;background:linear-gradient(135deg,#e5f0e9,#f2f5e9 40%,#d9ecf6);border:1px solid #dce9e8;margin:8px 0 10px}
+.route-preview:before,.route-preview:after{content:"";position:absolute;background:#fff;border-radius:30px;transform:rotate(-22deg)}
+.route-preview:before{width:130%;height:17px;top:48px;right:-12%}
+.route-preview:after{width:120%;height:11px;top:101px;right:-8%;transform:rotate(19deg);background:#c6e0d0}
+.route-line{position:absolute;z-index:2;left:16%;right:18%;top:70px;height:4px;border-radius:5px;background:#087fdf;transform:rotate(-13deg);box-shadow:0 0 0 3px #087fdf21}
+.route-pin{position:absolute;z-index:3;width:25px;height:25px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);display:grid;place-items:center;background:#087fdf;color:#fff;border:2px solid white;box-shadow:0 3px 9px #0756a738}
+.route-pin.start{left:13%;top:49px}
+.route-pin.end{right:14%;top:75px;background:#e4a92f}
+.route-car{position:absolute;z-index:4;left:51%;top:58px;border-radius:10px;background:#fff;color:#0869be;padding:4px 7px;box-shadow:0 3px 8px #1a46732a;font-size:14px}
+.route-note{font-size:10px;color:#718ba1;line-height:1.8}
+.detail-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.detail-actions .btn{flex:1}
+.event-list{display:grid;gap:9px}
+.event-row{display:flex;gap:9px;align-items:flex-start;border-bottom:1px solid #edf2f7;padding:0 0 9px}
+.event-row:last-child{border:0;padding:0}
+.event-marker{width:26px;height:26px;min-width:26px;border-radius:50%;display:grid;place-items:center;background:#eaf5ff;color:#087bd5;font-size:12px}
+.event-copy b{display:block;color:#214564;font-size:11px}
+.event-copy small{font-size:9px;color:#8da0b2}
+
+/* Delivery confirmation and code created screens */
+.delivery-success{max-width:520px;margin:18px auto;text-align:center;background:#fff;border:1px solid #dfebf7;border-radius:22px;padding:27px 20px;box-shadow:0 14px 38px #0756a714}
+.success-check{width:88px;height:88px;border-radius:50%;display:grid;place-items:center;margin:0 auto 15px;background:linear-gradient(145deg,#44ca7e,#16a45e);color:white;font-size:48px;box-shadow:0 9px 25px #16a45e35}
+.delivery-success h2{font-size:22px;color:#0c3158;font-weight:950;margin:0 0 9px}
+.delivery-success p{font-size:12px;color:#6e879f;line-height:1.9;margin:0 0 17px}
+.delivery-success .btn{width:100%;margin-top:8px}
+.codebox{font-size:30px;letter-spacing:8px;border-radius:15px;background:#eff8ff;border-color:#b7dcfa}
+.auth-wrap{background:#f2f7fd}
+
+/* Mobile-first layout matching the approved reference */
+#bottomNav{display:none}
+@media(max-width:760px){
+ .topbar{height:62px;padding:0 13px;position:sticky;top:0;z-index:40}
+ .brandmark{width:38px;height:38px;min-width:38px;border-radius:12px}
+ .brand h1{font-size:16px}.brand small{font-size:9px}
+ .user-chip{display:none}
+ .top-btn{padding:7px 9px;font-size:10px}
+ .layout{display:block;min-height:calc(100dvh - 62px)}
+ .side{display:none}
+ .main{padding:17px 12px 100px}
+ .page-head{margin-bottom:14px;gap:9px}
+ .page-head h2{font-size:20px}
+ .page-head p{font-size:10px}
+ #bottomNav{position:fixed;display:grid;grid-template-columns:repeat(4,1fr);gap:0;left:9px;right:9px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:55;background:#ffffffed;border:1px solid #dceafa;border-radius:18px;padding:7px 5px;box-shadow:0 8px 28px #0a447126;backdrop-filter:blur(14px)}
+ .bottom-item{border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#8297aa;padding:4px 2px;border-radius:11px;font-size:9px;font-weight:800}
+ .bottom-item span:first-child{font-size:18px;line-height:1.2}
+ .bottom-item.active{color:#087bd5;background:#eaf5ff}
+ .bottom-item.active span:first-child{color:#087bd5}
+ .masar-greeting{margin-bottom:14px}
+ .greeting-copy h2{font-size:19px}
+ .greeting-copy p{font-size:10px}
+ .greeting-user{width:40px;height:40px;min-width:40px}
+ .metrics-card{padding:13px 4px;border-radius:16px;margin-bottom:16px}
+ .metric-number{font-size:20px}.metric-label{font-size:9px}
+ .quick-grid{gap:8px}
+ .menu-tile{min-height:100px;padding:10px 4px;border-radius:14px}
+ .tile-icon{width:36px;height:36px;font-size:19px}
+ .tile-title{font-size:10px}
+ .section-panel{padding:12px;border-radius:15px}
+ .parcel-card{padding:10px;border-radius:13px}
+ .detail-ref-card{padding:14px 10px}
+ .detail-reference{font-size:18px}
+ .timeline-name{font-size:8px}
+ .timeline-dot{width:27px;height:27px}
+ .route-preview{height:125px}
+ .panel{padding:13px;border-radius:15px}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .formgrid,.entity-grid{grid-template-columns:1fr}
+ .field.full{grid-column:auto}
+ .actions .btn{flex:1}
+ .toast{left:10px;right:10px;bottom:calc(78px + env(safe-area-inset-bottom));max-width:none}
+ .masar-login{padding:0 12px calc(20px + env(safe-area-inset-bottom))}
+ .masar-login-hero{min-height:284px}
+ .login-logo{width:96px;height:96px;border-radius:25px}
+ .login-brand{font-size:25px}
+ .login-sheet{padding:21px 16px 18px;margin-top:-20px}
+}
+@media(max-width:360px){
+ .quick-grid{gap:6px}
+ .menu-tile{min-height:94px}
+ .tile-title{font-size:9px}
+ .metrics-card{padding:11px 2px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
 </style>
 </head>
 <body>
@@ -486,7 +715,7 @@ function renderDelivery(root) {
       });
       if(done.error){confirm.disabled=false;confirm.textContent="اعتماد التسليم نهائياً";showError(done.error,"تعذر اعتماد التسليم.");return;}
       if(done.data!==true){confirm.disabled=false;confirm.textContent="اعتماد التسليم نهائياً";notify("رمز غير صحيح أو تم إيقاف المحاولات مؤقتاً. انتظر 15 دقيقة عند تكرار الخطأ.");return;}
-      notify("تم توثيق التسليم. أُغلق الطرد بنجاح.");verifiedDelivery=null;await refreshData(true);go("parcels");
+      masarDeliverySuccess={reference:r.data.reference,recipient:actual.value.trim(),point:r.data.pickup_point_name,time:new Date().toISOString()};masarSelectedParcelId=r.data.parcel_id;notify("تم توثيق التسليم بنجاح.");verifiedDelivery=null;await refreshData(true);go("success");
     });
   });
 }
@@ -626,6 +855,370 @@ async function init() {
     if(event==="SIGNED_OUT"){session=null;profile=null;renderLogin();}
   });
 }
+
+var masarSelectedParcelId=null;
+var masarDeliverySuccess=null;
+
+function renderLogin(message) {
+  screen.replaceChildren();
+  const wrap=el("div",null,"masar-login");
+  const hero=el("section",null,"masar-login-hero");
+  const logo=el("img");logo.src="./icons/masar-192.png";logo.alt="أيقونة مسار";logo.className="login-logo";
+  hero.appendChild(logo);
+  hero.append(el("h1","مسار","login-brand"));
+  hero.append(el("p","من المرسل إلى المستلم... كل طرد له مسار معلوم","login-tagline"));
+  wrap.appendChild(hero);
+
+  const card=el("section",null,"login-sheet");
+  card.appendChild(el("h2","تسجيل الدخول"));
+  if(message)card.appendChild(el("div",message,"notice"));
+  const form=el("form",null,"login-form");
+  const email=input("email","البريد الإلكتروني",true);
+  email.autocomplete="username";email.dir="ltr";email.inputMode="email";
+  const password=input("password","كلمة المرور",true);
+  password.autocomplete="current-password";
+  form.append(field("البريد الإلكتروني",email),field("كلمة المرور",password));
+  const submit=el("button","دخول إلى مسار  ←","btn primary login-submit");
+  submit.type="submit";
+  form.appendChild(submit);
+  form.addEventListener("submit",async ev=>{
+    ev.preventDefault();
+    submit.disabled=true;submit.textContent="جارٍ تسجيل الدخول...";
+    const result=await sb.auth.signInWithPassword({email:email.value.trim(),password:password.value});
+    submit.disabled=false;submit.textContent="دخول إلى مسار  ←";
+    if(result.error){showError(result.error,"تعذر تسجيل الدخول.");return;}
+    await startSession(result.data.session);
+  });
+  card.appendChild(form);
+  const forgot=el("button","نسيت كلمة المرور؟","login-forgot");forgot.type="button";
+  forgot.addEventListener("click",async()=>{
+    if(!email.value.trim()){notify("أدخل بريدك الإلكتروني أولاً.");email.focus();return;}
+    const r=await sb.auth.resetPasswordForEmail(email.value.trim());
+    if(r.error){showError(r.error,"تعذر إرسال رابط الاستعادة.");return;}
+    notify("تم إرسال رابط استعادة كلمة المرور إلى بريدك.");
+  });
+  card.appendChild(forgot);
+  card.appendChild(el("div","حسابات الدخول تُنشأ وتُدار من مسؤول النظام. لا يوجد تسجيل مفتوح للعامة.","login-foot"));
+  card.appendChild(el("div","◈ اتصال آمن بقاعدة بيانات مسار","login-secure"));
+  wrap.appendChild(card);
+  screen.appendChild(wrap);
+}
+
+function renderNoProfile() {
+  screen.replaceChildren();
+  const wrap=el("div",null,"masar-login");
+  const hero=el("section",null,"masar-login-hero");
+  const logo=el("img");logo.src="./icons/masar-192.png";logo.alt="مسار";logo.className="login-logo";
+  hero.append(logo,el("h1","مسار","login-brand"),el("p","إدارة الطرود ونقاط الاستلام","login-tagline"));
+  const card=el("section",null,"login-sheet");
+  card.append(el("h2","الحساب يحتاج إلى صلاحية"),el("div","تم تسجيل الدخول، لكن لم يُسند دور لهذا الحساب بعد. أرسل معرّف الحساب إلى مسؤول النظام ليختار الدور المناسب.","notice"));
+  const id=el("div",session.user.id,"codebox");id.style.fontSize="12px";id.style.letterSpacing="0";id.style.overflowWrap="anywhere";
+  card.append(el("div","معرّف حسابك في Supabase","hint"),id);
+  const acts=el("div",null,"actions");
+  acts.append(button("نسخ المعرّف","primary",()=>copyText(session.user.id)),button("تسجيل الخروج","outline",signOut));
+  card.appendChild(acts);wrap.append(hero,card);screen.appendChild(wrap);
+}
+
+function renderShell() {
+  screen.replaceChildren();
+  const header=el("header",null,"topbar");
+  const brand=el("div",null,"brand");
+  brand.append(el("div","مسار","brandmark"));
+  const title=el("div");title.append(el("h1","مسار MASAR"),el("small","إدارة الطرود ونقاط الاستلام"));
+  brand.appendChild(title);header.appendChild(brand);
+  const tools=el("div",null,"top-actions");
+  tools.append(el("span",profile.full_name+" · "+ROLE_LABEL[profile.role],"user-chip"));
+  tools.append(button("♧","top-btn",()=>notify("لا توجد تنبيهات جديدة.")));
+  tools.append(button("↻","top-btn",async()=>{await refreshData(false);renderPage();}));
+  tools.append(button("خروج","top-btn",signOut));
+  header.appendChild(tools);screen.appendChild(header);
+
+  const layout=el("div",null,"layout");
+  const side=el("aside",null,"side");
+  side.appendChild(el("div","القائمة الرئيسية","side-label"));
+  const nav=el("nav",null,"nav");nav.id="pageNav";side.append(nav);
+  side.appendChild(el("div","مسار — كل طرد له مسار معلوم","side-note"));
+  const main=el("main",null,"main");main.id="appView";
+  layout.append(side,main);screen.appendChild(layout);
+  const bottom=el("nav",null,"bottom-nav");bottom.id="bottomNav";screen.appendChild(bottom);
+  renderNav();renderPage();
+}
+
+function renderNav() {
+  const nav=document.getElementById("pageNav");
+  if(nav){
+    nav.replaceChildren();
+    navItems().forEach(x=>{
+      const b=el("button");b.type="button";b.dataset.page=x[0];
+      b.append(el("span",x[1],"nav-ico"),el("span",x[2]));
+      b.classList.toggle("active",page===x[0]);
+      b.addEventListener("click",()=>go(x[0]));nav.appendChild(b);
+    });
+  }
+  const bottom=document.getElementById("bottomNav");
+  if(!bottom)return;
+  bottom.replaceChildren();
+  let items;
+  if(profile.role==="operator")items=[["dashboard","⌂","الرئيسية"],["parcels","▣","الطرود"],["accounts","▤","الحسابات"],["more","☷","المزيد"]];
+  else if(profile.role==="pickup_point")items=[["dashboard","⌂","الرئيسية"],["parcels","▣","الطرود"],["delivery","✓","التسليم"],["more","☷","المزيد"]];
+  else items=[["dashboard","⌂","الرئيسية"],["parcels","▣","طرودي"],["more","☷","المزيد"],["settings","⚙","حسابي"]];
+  items.forEach(x=>{
+    const b=el("button",null,"bottom-item");b.type="button";
+    b.classList.toggle("active",page===x[0]||(x[0]==="more"&&["network","drivers","events","settings","add"].includes(page)));
+    b.append(el("span",x[1]),el("span",x[2]));b.addEventListener("click",()=>go(x[0]));bottom.appendChild(b);
+  });
+}
+
+function go(next) {
+  page=next;
+  if(next!=="delivery"&&next!=="success")verifiedDelivery=null;
+  renderNav();renderPage();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function renderPage() {
+  const root=document.getElementById("appView");if(!root)return;root.replaceChildren();
+  const map={
+    dashboard:renderDashboard,parcels:renderParcels,add:renderAddParcel,network:renderNetwork,
+    drivers:renderDrivers,accounts:renderAccounts,events:renderEvents,delivery:renderDelivery,
+    settings:renderSettings,detail:renderParcelDetail,success:renderDeliverySuccess,more:renderMore
+  };
+  const allowed=navItems().some(x=>x[0]===page)||["detail","success","more"].includes(page);
+  if(!allowed)page="dashboard";
+  (map[page]||renderDashboard)(root);
+  renderNav();
+}
+
+function masarMenuTile(title,caption,symbol,target) {
+  const b=el("button",null,"menu-tile");b.type="button";
+  b.append(el("span",symbol,"tile-icon"),el("span",title,"tile-title"));
+  if(caption)b.appendChild(el("small",caption,"tile-caption"));
+  b.addEventListener("click",()=>go(target));return b;
+}
+
+function masarParcelCard(p) {
+  const card=el("div",null,"parcel-card");card.tabIndex=0;card.role="button";
+  const top=el("div",null,"parcel-card-top");
+  top.append(el("span",p.reference,"parcel-ref"),statusBadge(p.status));card.appendChild(top);
+  const main=el("div",null,"parcel-card-main");
+  const left=el("div");left.append(el("div",p.recipient_name||"مستلم غير محدد","parcel-recipient"),el("div",merchantName(p.merchant_id)+" · "+pointName(p.pickup_point_id),"parcel-meta"));
+  main.append(left,el("span","تفاصيل ←","muted"));card.appendChild(main);
+  const foot=el("div",null,"parcel-card-foot");
+  foot.append(el("span",dateTime(p.created_at)),el("span",driverName(p.assigned_driver_id)));
+  card.appendChild(foot);
+  const open=()=>openMasarParcel(p.id);
+  card.addEventListener("click",open);card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open();}});
+  return card;
+}
+
+function openMasarParcel(id) {
+  masarSelectedParcelId=id;page="detail";verifiedDelivery=null;renderNav();renderPage();
+}
+
+function renderDashboard(root) {
+  const role=profile.role;
+  const counts={};Object.keys(STATUS).forEach(k=>counts[k]=rows.parcels.filter(p=>p.status===k).length);
+  const greeting=el("div",null,"masar-greeting");
+  const copy=el("div",null,"greeting-copy");
+  copy.append(el("h2","مرحباً بك، "+(profile.full_name||"")),el("p","إليك ملخص حركة الطرود في مسار"));
+  copy.appendChild(el("span",ROLE_LABEL[role],"role-pill"));
+  const avatar=el("div",(profile.full_name||"م").trim().split(/\s+/).slice(0,2).map(x=>x[0]).join(""),"greeting-user");
+  greeting.append(copy,avatar);root.appendChild(greeting);
+
+  const metrics=el("section",null,"metrics-card");
+  const metricData=[
+    ["▣",counts.new||0,"جديد"],
+    ["🚚",counts.in_transit||0,"قيد النقل"],
+    ["✓",counts.delivered||0,"تم التسليم"]
+  ];
+  metricData.forEach(x=>{
+    const cell=el("div",null,"metric-cell");
+    cell.append(el("span",x[0],"metric-icon"),el("strong",x[1],"metric-number"),el("span",x[2],"metric-label"));
+    metrics.appendChild(cell);
+  });
+  root.appendChild(metrics);
+
+  root.appendChild(el("div",null,"quick-section-title"));
+  const heading=root.lastChild;heading.append(el("h3","خدمات مسار"),el("small","اختر الخدمة"));
+  const grid=el("div",null,"quick-grid");
+  let items;
+  if(role==="operator")items=[
+    ["إدارة الطرود","تسجيل ومتابعة","▣","parcels"],
+    ["إدارة السائقين","فريق التوصيل","♙","drivers"],
+    ["نقاط الاستلام","البقالات والعناوين","⌖","network"],
+    ["التقارير","سجل الحركة","▥","events"],
+    ["المستحقات","حسابات النقاط","◫","accounts"],
+    ["الإعدادات","العمولة والصلاحيات","⚙","settings"]
+  ];
+  else if(role==="pickup_point")items=[
+    ["طرود النقطة","الطرود الواصلة","▣","parcels"],
+    ["تأكيد التسليم","تحقق من الرمز","✓","delivery"],
+    ["كشف الحساب","المستحقات","◫","accounts"],
+    ["بيانات النقطة","معلومات الاستلام","⌖","more"]
+  ];
+  else items=[
+    ["طرودي","الطرود المكلف بها","▣","parcels"],
+    ["سجل الحركة","حالات الطرود","◷","events"],
+    ["حسابي","بيانات السائق","♙","more"]
+  ];
+  items.forEach(x=>grid.appendChild(masarMenuTile(x[0],x[1],x[2],x[3])));
+  if(role==="operator")grid.appendChild(masarMenuTile("إضافة طرد","تسجيل شحنة جديدة","＋","add"));
+  root.appendChild(grid);
+
+  const recent=el("section",null,"section-panel");
+  const recentHead=el("div",null,"section-heading");
+  recentHead.append(el("h3","أحدث الطرود"),button("عرض الكل ←","outline small",()=>go("parcels")));
+  recent.appendChild(recentHead);
+  const stack=el("div",null,"parcel-stack");
+  rows.parcels.slice().sort(sortNewest).slice(0,4).forEach(p=>stack.appendChild(masarParcelCard(p)));
+  if(!stack.children.length)stack.appendChild(el("div","لا توجد طرود مسجلة في حسابك حتى الآن.","empty-state"));
+  recent.appendChild(stack);root.appendChild(recent);
+}
+
+function renderParcels(root) {
+  root.appendChild(pageHead("إدارة الشحنات","الطرود","افتح أي طرد لمراجعة حالته وتفاصيل نقله.",profile.role==="operator"?"＋ طرد جديد":null,()=>go("add")));
+  const p=panel("قائمة الطرود",rows.parcels.length+" طرد");
+  const tools=el("div",null,"rowtools");
+  const search=input("search","ابحث بالمرجع أو اسم المستلم أو التاجر...");
+  search.className="search";
+  const filter=select(Object.keys(STATUS).map(k=>({value:k,label:STATUS[k]})),"كل الحالات");filter.className="search";filter.style.maxWidth="180px";
+  tools.append(search,filter);
+  if(profile.role==="operator")tools.append(button("تصدير CSV","outline",exportCSV));
+  p.appendChild(tools);
+  const stack=el("div",null,"parcel-stack");stack.style.marginTop="13px";p.appendChild(stack);root.appendChild(p);
+  function fill(){
+    stack.replaceChildren();
+    const q=search.value.trim().toLowerCase(),f=filter.value;
+    const list=rows.parcels.filter(x=>(!f||x.status===f)&&(!q||[x.reference,x.recipient_name,merchantName(x.merchant_id),pointName(x.pickup_point_id),x.receiver_phone].join(" ").toLowerCase().includes(q)));
+    if(!list.length){stack.appendChild(el("div","لا توجد طرود تطابق البحث.","empty-state"));return;}
+    list.forEach(x=>stack.appendChild(masarParcelCard(x)));
+  }
+  search.addEventListener("input",fill);filter.addEventListener("change",fill);fill();
+}
+
+function renderParcelDetail(root) {
+  const p=rows.parcels.find(x=>x.id===masarSelectedParcelId);
+  if(!p){root.appendChild(pageHead("تفاصيل الطرد","لم يتم العثور على الطرد","ربما تغيرت البيانات.", "العودة",()=>go("parcels")));return;}
+  root.appendChild(pageHead("متابعة الشحنة","تفاصيل الطرد","كل خطوة موثقة في سجل النظام.","رجوع",()=>go("parcels")));
+  const head=el("section",null,"detail-ref-card");
+  head.append(el("div","رقم الطرد","hint"),el("div",p.reference,"detail-reference"),statusBadge(p.status));
+  head.append(button("نسخ رقم الطرد","outline small",()=>copyText(p.reference)));
+  const timeline=el("div",null,"detail-timeline");
+  const types=[
+    {key:"created",label:"تم التسجيل",status:"new",symbol:"✓"},
+    {key:"transport_started",label:"في الطريق",status:"in_transit",symbol:"↗"},
+    {key:"arrived",label:"وصل إلى النقطة",status:"at_point",symbol:"⌖"},
+    {key:"delivered",label:"تم التسليم",status:"delivered",symbol:"✓"}
+  ];
+  const rank={new:0,in_transit:1,at_point:2,delivered:3,returned:1,problem:1};
+  const current=rank[p.status]??0;
+  const history=rows.events.filter(x=>x.parcel_id===p.id).slice().sort((a,b)=>new Date(a.created_at)-new Date(b.created_at));
+  types.forEach((step,i)=>{
+    const ev=history.find(x=>x.event_type===step.key);
+    const node=el("div",null,"timeline-step");
+    const completed=i<=current&&p.status!=="problem"&&p.status!=="returned";
+    if(completed)node.classList.add("done");
+    if(i===current&&p.status!=="delivered")node.classList.add("current");
+    node.append(el("span",step.symbol,"timeline-dot"),el("span",step.label,"timeline-name"),el("small",ev?dateTime(ev.created_at):(i===0?dateTime(p.created_at):"—"),"timeline-time"));
+    timeline.appendChild(node);
+  });
+  head.appendChild(timeline);root.appendChild(head);
+
+  const location=panel("موقع الطرد","معلومات نقطة الاستلام وحركة النقل");
+  const route=el("div",null,"route-preview");
+  route.append(el("div",null,"route-line"),el("div","⌖","route-pin start"),el("div","⌂","route-pin end"),el("div","🚚","route-car"));
+  location.appendChild(route);
+  location.appendChild(el("div","التتبع المباشر عبر GPS غير مفعّل في هذه النسخة. المعلومات المعروضة هنا هي حالة الطرد ونقطة الاستلام المسجلة في النظام.","route-note"));
+  const dest=el("div",null,"info-grid");
+  [["نقطة الاستلام",pointName(p.pickup_point_id)],["السائق",driverName(p.assigned_driver_id)]].forEach(x=>{
+    const box=el("div",null,"info");box.append(el("small",x[0]),el("b",x[1]));dest.appendChild(box);
+  });
+  location.appendChild(dest);root.appendChild(location);
+
+  const detail=panel("معلومات الطرد","بيانات الشحنة المسجلة");
+  const info=el("div",null,"info-grid");
+  [
+    ["المرسل",merchantName(p.merchant_id)],
+    ["المستلم",p.recipient_name||"—"],
+    ["هاتف المستلم",p.receiver_phone||"—"],
+    ["وصف المحتويات",p.description||"—"],
+    ["الوجهة",pointName(p.pickup_point_id)],
+    ["العمولة",money(p.fee_mru)]
+  ].forEach(x=>{const box=el("div",null,"info");box.append(el("small",x[0]),el("b",x[1]));info.appendChild(box);});
+  detail.appendChild(info);
+  if(p.notes)detail.appendChild(el("div",p.notes,"notice"));
+  const actions=el("div",null,"detail-actions");
+  actions.append(button("نسخ المرجع","outline",()=>copyText(p.reference)));
+  if(p.receiver_phone){
+    const call=el("a","اتصال بالمستلم","btn soft");call.href="tel:"+p.receiver_phone;actions.appendChild(call);
+  }
+  detail.appendChild(actions);root.appendChild(detail);
+
+  const eventsPanel=panel("سجل حركة الطرد","العمليات المسجلة بالتسلسل");
+  const list=el("div",null,"event-list");
+  const labels={created:"تم تسجيل الطرد",transport_started:"بدأ السائق النقل",arrived:"وصل الطرد إلى نقطة الاستلام",delivered:"تم تسليم الطرد",problem:"تم تسجيل مشكلة",returned:"تم تسجيل إرجاع الطرد"};
+  history.slice().reverse().forEach(ev=>{
+    const row=el("div",null,"event-row");
+    row.append(el("span","✓","event-marker"));
+    const copy=el("div",null,"event-copy");
+    copy.append(el("b",labels[ev.event_type]||ev.event_type),el("small",dateTime(ev.created_at)+(ev.details?" · "+ev.details:"")));
+    row.appendChild(copy);list.appendChild(row);
+  });
+  if(!list.children.length)list.appendChild(el("div","لا توجد أحداث إضافية مسجلة.","empty-state"));
+  eventsPanel.appendChild(list);root.appendChild(eventsPanel);
+
+  const actionPanel=panel("الإجراء المتاح","حسب صلاحية حسابك وحالة الطرد");
+  actionPanel.appendChild(parcelActions(p));root.appendChild(actionPanel);
+}
+
+function renderDeliverySuccess(root) {
+  const data=masarDeliverySuccess;
+  const box=el("section",null,"delivery-success");
+  box.append(el("div","✓","success-check"),el("h2","تم التسليم بنجاح!"),
+    el("p","تم توثيق تسليم الطرد وتسجيل اسم المستلم وحالة الختم ووقت العملية في النظام المركزي."));
+  if(data){
+    const info=el("div",null,"info-grid");
+    [["رقم الطرد",data.reference||"—"],["المستلم الفعلي",data.recipient||"—"],["نقطة الاستلام",data.point||"—"],["وقت التسليم",dateTime(data.time)]].forEach(x=>{
+      const cell=el("div",null,"info");cell.append(el("small",x[0]),el("b",x[1]));info.appendChild(cell);
+    });
+    box.appendChild(info);
+  }
+  box.append(button("عرض تفاصيل الطرد","primary",()=>masarSelectedParcelId&&openMasarParcel(masarSelectedParcelId)));
+  box.append(button("العودة إلى الرئيسية","outline",()=>go("dashboard")));
+  root.appendChild(box);
+}
+
+function renderMore(root) {
+  root.appendChild(pageHead("المزيد من الخدمات","إدارة مسار","الأدوات والصفحات المتاحة حسب صلاحية حسابك."));
+  const grid=el("div",null,"quick-grid");
+  const pages=navItems().filter(x=>!["dashboard","parcels","delivery","accounts"].includes(x[0]));
+  const all=pages.concat(profile.role==="operator"?[["إضافة طرد","＋","تسجيل شحنة جديدة","add"]]:[]);
+  all.forEach(x=>grid.appendChild(masarMenuTile(x[2]||x[2],x[3]||"",x[1]||"◈",x[0])));
+  if(profile.role==="operator"){
+    [["إدارة التجار والنقاط","⌖","network"],["إدارة السائقين","♙","drivers"],["سجل الأحداث","◷","events"],["الإعدادات","⚙","settings"]]
+      .forEach(x=>grid.appendChild(masarMenuTile(x[0],"",""+x[1],x[2])));
+  }
+  root.appendChild(grid);
+  root.appendChild(el("div","مسار — من المرسل إلى المستلم، كل طرد له مسار معلوم.","notice"));
+}
+
+function showNewCode(result,merchant,point) {
+  const root=document.getElementById("appView");if(!root)return;root.replaceChildren();
+  root.appendChild(pageHead("تم التسجيل","تم إنشاء الطرد","احفظ رمز التسليم وشاركه مع المستلم."));
+  const box=el("section",null,"delivery-success");
+  box.append(el("div","✓","success-check"),el("h2","تم إنشاء الطرد"),el("p","هذا رمز التسليم الخاص بالمستلم. يظهر مرة واحدة فقط."));
+  box.append(el("div",result.reference,"detail-reference"),el("div",result.delivery_code,"codebox"));
+  const info=el("div",null,"info-grid");
+  [["التاجر",merchant],["نقطة الاستلام",point],["الحالة","جديد"],["العمولة",money(feeMRU)]].forEach(x=>{
+    const c=el("div",null,"info");c.append(el("small",x[0]),el("b",x[1]));info.appendChild(c);
+  });
+  box.appendChild(info);
+  box.append(el("div","انسخ الرمز واحفظه قبل مغادرة هذه الصفحة؛ لا يمكن استخراج الرمز لاحقاً.","notice"));
+  box.append(button("نسخ بيانات الطرد","primary",()=>copyText("مسار - بيانات الطرد\nالمرجع: "+result.reference+"\nرمز التسليم: "+result.delivery_code+"\nالتاجر: "+merchant+"\nالنقطة: "+point)));
+  box.append(button("عرض الطرود","outline",()=>go("parcels")));
+  root.appendChild(box);
+}
+
 init();
 if("serviceWorker" in navigator){navigator.serviceWorker.register("./sw.js").catch(()=>{});}
 </script>
