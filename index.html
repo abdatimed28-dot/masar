@@ -468,7 +468,8 @@ function renderDelivery(root) {
     submit.disabled=true;submit.textContent="جارٍ التحقق...";
     const r=await sb.rpc("lookup_delivery_code",{p_delivery_code:value});
     submit.disabled=false;submit.textContent="التحقق من الطرد";
-    if(r.error){showError(r.error,"لم يتم العثور على الطرد بهذا الرمز.");return;}
+    if(r.error){showError(r.error,"تعذر التحقق من الرمز.");return;}
+    if(!r.data || !r.data.found){notify(r.data && r.data.rate_limited ? "تجاوزت عدد المحاولات. انتظر 15 دقيقة قبل إعادة المحاولة." : "الرمز غير صحيح أو لا يوجد طرد جاهز في نقطتك.");return;}
     verifiedDelivery={data:r.data,code:value};
     const box=el("div",null,"notice green");box.appendChild(el("b","تم العثور على الطرد. راجع البيانات قبل التأكيد."));
     const info=el("div",null,"info-grid");
@@ -484,6 +485,7 @@ function renderDelivery(root) {
         p_parcel_id:r.data.parcel_id,p_delivery_code:value,p_actual_recipient:actual.value.trim(),p_seal_status:seal.value
       });
       if(done.error){confirm.disabled=false;confirm.textContent="اعتماد التسليم نهائياً";showError(done.error,"تعذر اعتماد التسليم.");return;}
+      if(done.data!==true){confirm.disabled=false;confirm.textContent="اعتماد التسليم نهائياً";notify("رمز غير صحيح أو تم إيقاف المحاولات مؤقتاً. انتظر 15 دقيقة عند تكرار الخطأ.");return;}
       notify("تم توثيق التسليم. أُغلق الطرد بنجاح.");verifiedDelivery=null;await refreshData(true);go("parcels");
     });
   });
