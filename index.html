@@ -3,13 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#10243a">
+<meta name="theme-color" content="#087fdf">
 <meta name="description" content="مسار لإدارة الطرود ونقاط الاستلام والتسليم">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="./icons/masar.svg">
+<link rel="apple-touch-icon" href="./icons/masar-192.png">
+<meta name="color-scheme" content="light">
 <title>مسار | نظام إدارة التوزيع</title>
 <style>
-:root{--navy:#10243a;--navy2:#1a3855;--teal:#16a6a1;--mint:#e5f7f4;--gold:#efb957;--ink:#1b2d40;--muted:#758599;--bg:#f2f5f8;--line:#e4eaf0;--white:#fff;--green:#19846c;--greenbg:#e6f6ef;--red:#bd4b52;--redbg:#fff0f0;--amber:#9a681c;--amberbg:#fff4df;--shadow:0 12px 35px #10243a0d}
+:root{--navy:#0756a7;--navy2:#0b70c7;--teal:#0789e8;--mint:#e7f4ff;--gold:#f2bd45;--ink:#17324d;--muted:#71849a;--bg:#f3f8fd;--line:#dceafa;--white:#fff;--green:#16855f;--greenbg:#e7f7ef;--red:#bd4b52;--redbg:#fff0f0;--amber:#95651b;--amberbg:#fff4dc;--shadow:0 14px 38px #0756a714}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;font-size:14px}button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}.hidden{display:none!important}
 #screen{min-height:100vh}.topbar{height:72px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 25px;position:sticky;top:0;z-index:30;box-shadow:0 3px 18px #10243a22}.brand{display:flex;align-items:center;gap:11px}.brandmark{width:41px;height:41px;border-radius:14px;background:linear-gradient(145deg,#27c1b4,#087e83);display:grid;place-items:center;font-size:24px;font-weight:900}.brand h1{font-size:18px;margin:0;font-weight:850}.brand small{display:block;font-size:10px;color:#bbcad8;margin-top:3px}.top-actions{display:flex;align-items:center;gap:10px}.user-chip{font-size:11px;color:#d8e3ec;border:1px solid #ffffff28;border-radius:30px;padding:8px 11px;max-width:230px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.top-btn{background:#ffffff12;color:#fff;border:1px solid #ffffff28;border-radius:10px;padding:8px 11px;font-size:11px;font-weight:750}
 .layout{max-width:1500px;margin:auto;display:grid;grid-template-columns:225px minmax(0,1fr);min-height:calc(100vh - 72px)}.side{background:#fff;border-left:1px solid var(--line);padding:23px 13px}.side-label{color:#9aa7b4;font-size:10px;font-weight:850;padding:4px 12px 12px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:#53677b;text-align:right;padding:12px 13px;border-radius:11px;display:flex;align-items:center;gap:11px;font-weight:700;transition:.16s}.nav button:hover{background:#f3f7f9}.nav button.active{background:var(--mint);color:#087f79}.nav-ico{width:22px;text-align:center;font-size:17px}.side-note{margin-top:25px;padding:13px;background:#f4f7fa;border-radius:13px;font-size:10px;line-height:1.8;color:#8794a2}.side-note strong{color:var(--navy);display:block;font-size:11px}
@@ -21,6 +23,79 @@
 .metricline{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #edf1f4;font-size:11px}.metricline:last-child{border:0}.metricline b{color:var(--navy)}
 @media(max-width:1000px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:1fr}.layout{grid-template-columns:200px minmax(0,1fr)}.main{padding:22px 18px 40px}}
 @media(max-width:700px){.topbar{height:60px;padding:0 13px}.brandmark{width:35px;height:35px;border-radius:11px;font-size:20px}.brand h1{font-size:15px}.brand small{font-size:9px}.user-chip{display:none}.top-btn{padding:7px 9px;font-size:10px}.layout{display:block;min-height:calc(100vh - 60px)}.side{position:sticky;top:60px;z-index:20;padding:7px 8px;border:0;border-bottom:1px solid var(--line);overflow:auto;white-space:nowrap}.side-label,.side-note{display:none}.nav{display:flex;gap:4px}.nav button{padding:8px 10px;font-size:10px;gap:6px;flex:0 0 auto}.nav-ico{width:auto;font-size:14px}.main{padding:18px 12px 35px}.page-head h2{font-size:21px}.page-head p{font-size:11px}.panel{padding:13px;border-radius:13px}.stat{padding:12px;border-radius:12px}.stat strong{font-size:23px}.stat-top{font-size:10px}.stat-icon{width:28px;height:28px}.formgrid,.entity-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.actions .btn{flex:1}.rowtools{width:100%}.rowtools .search{flex:1;min-width:130px}.info-grid{grid-template-columns:1fr 1fr}.toast{left:11px;bottom:12px}}
+
+/* MASAR visual identity — sky blue, white and gold */
+body{background:var(--bg);color:var(--ink)}
+.topbar{background:linear-gradient(112deg,#10a8ee 0%,#087fdc 48%,#075bb8 100%);box-shadow:0 5px 22px #0756a72a}
+.brandmark{background:url('./icons/masar.svg') center/cover no-repeat!important;color:transparent!important;font-size:0!important;box-shadow:0 5px 14px #034c9630;flex-shrink:0}
+.brand h1{letter-spacing:.1px}.brand small{color:#e0f2ff}
+.top-btn{background:#ffffff18;border-color:#ffffff3b;transition:background .18s,transform .18s}
+.top-btn:hover{background:#ffffff2b;transform:translateY(-1px)}
+.side{background:#fff;border-left-color:var(--line)}
+.nav button{transition:background .18s,color .18s,transform .18s}
+.nav button:hover{background:#eef7ff;color:#086fc2;transform:translateX(-2px)}
+.nav button.active{background:#e5f3ff;color:#0677ca;box-shadow:inset 0 0 0 1px #cce7ff}
+.nav button.active .nav-ico{color:#067bd2}
+.main{scroll-margin-top:78px}
+.page-head h2{color:#0a3966}
+.eyebrow{color:#0a8be6}
+.btn{border-radius:12px;transition:transform .16s,box-shadow .16s,filter .16s,background .16s}
+.btn:active{transform:scale(.975)}
+.primary{background:linear-gradient(135deg,#14a7f2 0%,#087bd8 58%,#0863bd 100%);color:#fff;box-shadow:0 6px 15px #087bd82b}
+.primary:hover{filter:brightness(1.045);box-shadow:0 9px 20px #087bd838;transform:translateY(-1px)}
+.dark{background:linear-gradient(135deg,#0879cc,#0754a6);color:#fff}
+.soft{background:#e7f4ff;color:#086bb9;border:1px solid #d4eaff}
+.soft:hover{background:#d9edff}
+.outline{background:#fff;border:1px solid #d9e8f6;color:#45617d}
+.outline:hover{background:#f5faff;border-color:#a9d4f7}
+.danger:hover{filter:brightness(.98)}
+.stat,.panel{border-color:#e0edf8;box-shadow:0 5px 18px #0b57900a;transition:transform .18s,box-shadow .18s,border-color .18s}
+.stat:hover{transform:translateY(-2px);box-shadow:0 10px 24px #0b579018;border-color:#cfe6fa}
+.panel{border-radius:17px}
+.stat{border-radius:16px}
+.stat-icon{background:#e8f4ff;color:#087bd5}
+.stat:nth-child(4) .stat-icon{background:#fff4d9;color:#b78319}
+.bar i{background:linear-gradient(90deg,#22b7f1,#0876d4)}
+.bar{background:#eaf2f9}
+.panel-head h3{color:#0a3966}
+.tablewrap table{border-spacing:0}
+th{background:#f1f7fd;color:#64819b}
+td{color:#415b75}
+tbody tr{transition:background .14s}
+tbody tr:hover{background:#f7fbff}
+.ref{color:#0864b5}
+.field label{color:#3d5a76}
+.field input,.field select,.field textarea,.search{border-color:#d7e6f4;background:#fbfdff;color:#18334f;border-radius:11px;transition:border-color .18s,box-shadow .18s,background .18s}
+.field input:focus,.field select:focus,.field textarea:focus,.search:focus{border-color:#1598e8;box-shadow:0 0 0 3px #1598e81c;background:#fff}
+.codebox{background:#f0f8ff;border-color:#b8dcf8;color:#075cab}
+.info{border-color:#dfebf7;background:#fbfdff}
+.notice{border-color:#f0dfb7;background:#fff9e9}
+.notice.green{background:#edfaf3;border-color:#cdebdc}
+.toast{background:#07549e;box-shadow:0 10px 26px #052f5940}
+.auth-wrap{background:radial-gradient(circle at 14% 16%,#d8f1ff 0,transparent 34%),radial-gradient(circle at 90% 88%,#fff0c8 0,transparent 25%),#f3f8fd}
+.auth-card{position:relative;overflow:hidden;border-radius:23px;border-color:#dceafa;box-shadow:0 22px 56px #0756a71a}
+.auth-card:before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,#f2bd45 0%,#20b5ef 35%,#0874d3 100%)}
+.auth-logo h1{color:#075eae}
+.auth-logo p{color:#718ba4}
+.auth-card h2{color:#0a3966}
+.auth-card .field input{background:#fbfdff}
+.auth-foot{color:#8194a7}
+.page-head,.panel,.stat{animation:masarIn .3s ease both}
+@keyframes masarIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+button:focus-visible,.nav button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #1799e84d;outline-offset:2px}
+button:disabled{filter:saturate(.65);cursor:wait}
+@media(max-width:700px){
+  .topbar{background:linear-gradient(112deg,#10a8ee 0%,#087fdc 48%,#075bb8 100%)}
+  .side{background:#ffffffed;backdrop-filter:blur(12px);box-shadow:0 4px 12px #0756a70b}
+  .nav button.active{box-shadow:inset 0 0 0 1px #cce7ff}
+  .panel{border-radius:15px}
+  .main{padding-bottom:calc(32px + env(safe-area-inset-bottom))}
+  .toast{bottom:calc(12px + env(safe-area-inset-bottom))}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
 </style>
 </head>
 <body>
