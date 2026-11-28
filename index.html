@@ -163,6 +163,7 @@ function actionForOrder(o){
  }else if(o.status==="at_point"){box.appendChild(el("span","بانتظار رمز التسليم","muted"));}
  else if(o.status==="delivered"){box.appendChild(el("span","مغلق ✓","muted"));}
  else{box.appendChild(el("span","—","muted"));}
+ if(o.status!=="delivered"&&o.status!=="returned"){const ret=el("button","مرتجع","btn danger small");ret.addEventListener("click",()=>markIssue(o.ref,"returned"));box.appendChild(ret);}
  return box;
 }
 function changeToTransit(ref,driverId){
@@ -171,7 +172,7 @@ function changeToTransit(ref,driverId){
 }
 function arriveAtPoint(ref){
  const o=state.orders.find(x=>x.ref===ref);if(!o||o.status!=="in_transit"){notify("لا يمكن تنفيذ هذا الانتقال.");return;}
- const old=o.status;o.status="at_point";o.updatedAt=now();addEvent("arrival",o,{from:old,to:"at_point",details:"تأكيد وصول الطرد إلى نقطة الاستلام"});saveState();notify("تم تأكيد وصول الطرد إلى النقطة.");render();
+ const old=o.status;o.status="at_point";o.updatedAt=now();addEvent("arrival",o,{driverId:o.currentDriverId,from:old,to:"at_point",details:"تأكيد وصول الطرد إلى نقطة الاستلام"});saveState();notify("تم تأكيد وصول الطرد إلى النقطة.");render();
 }
 function markIssue(ref,status){
  const o=state.orders.find(x=>x.ref===ref);if(!o||o.status==="delivered"||!["problem","returned"].includes(status)){notify("لا يمكن تغيير حالة هذا الطرد.");return;}
@@ -243,7 +244,7 @@ function renderDrivers(root){
  root.appendChild(pageHead("فريق التوصيل","السائقون","سجل السائقين وراجع عدد مرات تحميل الطرود المسجلة لكل سائق."));
  const p=panel("إضافة سائق","بيانات الاتصال");const f=el("form");f.className="formgrid";const name=el("input");name.placeholder="اسم السائق";name.required=true;const phone=el("input");phone.placeholder="رقم الهاتف";f.append(fieldWrap("اسم السائق",name),fieldWrap("الهاتف",phone));const b=el("button","إضافة السائق","btn primary");b.type="submit";b.style.gridColumn="1/-1";f.appendChild(b);p.appendChild(f);root.appendChild(p);
  const summary=panel("سجل السائقين","عدد حركات النقل المسجلة");const wrap=el("div",null,"tablewrap");const t=el("table");const h=el("thead");const hr=el("tr");["السائق","الهاتف","عدد الطرود المنقولة","حركات الوصول","الإدارة"].forEach(x=>hr.appendChild(el("th",x)));h.appendChild(hr);t.appendChild(h);const body=el("tbody");
- state.drivers.forEach(d=>{const row=el("tr");cell(row,d.name);cell(row,d.phone||"—");cell(row,state.events.filter(e=>e.type==="transport"&&e.driverId===d.id).length);cell(row,state.events.filter(e=>e.type==="arrival"&&state.orders.find(o=>o.ref===e.ref)?.currentDriverId===d.id).length);const action=el("td");const edit=el("button","تعديل","btn outline small");edit.addEventListener("click",()=>{const n=prompt("اسم السائق:",d.name);if(n===null)return;if(n.trim())d.name=n.trim();const ph=prompt("الهاتف:",d.phone||"");if(ph!==null)d.phone=ph.trim();saveState();render();});action.appendChild(edit);const del=el("button","حذف","btn danger small");del.style.marginRight="5px";const assigned=state.orders.some(o=>o.currentDriverId===d.id);del.disabled=assigned;del.title=assigned?"سائق مرتبط بطرود":"حذف";del.addEventListener("click",()=>{if(assigned)return;if(confirm("حذف السائق؟")){state.drivers=state.drivers.filter(x=>x.id!==d.id);saveState();render();}});action.appendChild(del);row.appendChild(action);body.appendChild(row);});
+ state.drivers.forEach(d=>{const row=el("tr");cell(row,d.name);cell(row,d.phone||"—");cell(row,state.events.filter(e=>e.type==="transport"&&e.driverId===d.id).length);cell(row,state.events.filter(e=>e.type==="arrival"&&e.driverId===d.id).length);const action=el("td");const edit=el("button","تعديل","btn outline small");edit.addEventListener("click",()=>{const n=prompt("اسم السائق:",d.name);if(n===null)return;if(n.trim())d.name=n.trim();const ph=prompt("الهاتف:",d.phone||"");if(ph!==null)d.phone=ph.trim();saveState();render();});action.appendChild(edit);const del=el("button","حذف","btn danger small");del.style.marginRight="5px";const assigned=state.orders.some(o=>o.currentDriverId===d.id);del.disabled=assigned;del.title=assigned?"سائق مرتبط بطرود":"حذف";del.addEventListener("click",()=>{if(assigned)return;if(confirm("حذف السائق؟")){state.drivers=state.drivers.filter(x=>x.id!==d.id);saveState();render();}});action.appendChild(del);row.appendChild(action);body.appendChild(row);});
  if(!body.children.length)emptyRow(body,5,"لا يوجد سائقون مسجلون.");t.appendChild(body);wrap.appendChild(t);summary.appendChild(wrap);root.appendChild(summary);
  f.addEventListener("submit",e=>{e.preventDefault();if(!name.value.trim())return;state.drivers.push({id:uniqueId("DRV"),name:name.value.trim(),phone:phone.value.trim(),active:true,createdAt:now()});saveState();notify("تمت إضافة السائق.");render();});
 }
