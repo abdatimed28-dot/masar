@@ -450,7 +450,7 @@ function showNewCode(result,merchant,point) {
   [["التاجر",merchant],["النقطة",point],["الحالة","جديد"],["العمولة",money(feeMRU)]].forEach(x=>{const d=el("div",null,"info");d.append(el("small",x[0]),el("b",x[1]));info.appendChild(d);});
   p.appendChild(info);
   p.appendChild(el("div","رمز التسليم غير محفوظ كنص مكشوف. إذا أغلقت هذه الصفحة دون نسخه فلن تستطيع استعادته، ويمكن حينها إلغاء الطرد وإنشاء طرد جديد وفق إجراء إداري.","notice"));
-  p.append(button("نسخ بيانات الطرد","primary",()=>copyText("مسار - بيانات الطرد\\nالمرجع: "+result.reference+"\\nرمز التسليم: "+result.delivery_code+"\\nالتاجر: "+merchant+"\\nالنقطة: "+point)));
+  p.append(button("نسخ بيانات الطرد","primary",()=>copyText("مسار - بيانات الطرد\nالمرجع: "+result.reference+"\nرمز التسليم: "+result.delivery_code+"\nالتاجر: "+merchant+"\nالنقطة: "+point)));
   p.append(button("العودة إلى الطرود","outline",()=>go("parcels")));
   root.appendChild(p);
 }
