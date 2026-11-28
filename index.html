@@ -2,288 +2,629 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#10243a">
-<meta name="description" content="مسار لإدارة الطرود ونقاط الاستلام والتسليم في موريتانيا">
+<meta name="description" content="مسار لإدارة الطرود ونقاط الاستلام والتسليم">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="./icons/masar.svg">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>مسار | إدارة الطرود ونقاط الاستلام</title>
+<title>مسار | نظام إدارة التوزيع</title>
 <style>
-:root{--navy:#10243a;--navy2:#17344f;--teal:#16a6a1;--teal2:#dff5f2;--gold:#f1b95b;--ink:#17283a;--muted:#718096;--bg:#f3f6f9;--line:#e5ebf0;--white:#fff;--red:#c84b52;--redbg:#fff0f0;--green:#21866f;--greenbg:#e8f7f1;--shadow:0 12px 32px rgba(20,45,68,.07)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;font-size:14px}button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}.app{min-height:100vh}.topbar{height:74px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 30px;position:sticky;top:0;z-index:20;box-shadow:0 3px 14px #10243a22}.brand{display:flex;align-items:center;gap:12px}.brandmark{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#27c1b4,#0d827f);display:grid;place-items:center;font-size:23px;box-shadow:inset 0 1px 0 #ffffff66}.brand h1{font-size:19px;margin:0;font-weight:800}.brand small{display:block;color:#b9c9d8;font-size:11px;margin-top:2px}.topmeta{display:flex;align-items:center;gap:16px;color:#d5e0e9}.local-pill{border:1px solid #ffffff2b;border-radius:30px;padding:7px 11px;font-size:11px}.workspace{display:grid;grid-template-columns:235px minmax(0,1fr);max-width:1500px;margin:auto;min-height:calc(100vh - 74px)}.sidebar{padding:25px 15px;border-left:1px solid var(--line);background:#fff}.navlabel{font-size:10px;color:#9aa7b5;font-weight:800;padding:4px 13px 12px;letter-spacing:.4px}.nav{display:grid;gap:6px}.nav button{border:0;background:transparent;color:#586b7d;text-align:right;padding:12px 13px;border-radius:12px;display:flex;align-items:center;gap:11px;font-weight:650;transition:.18s}.nav button:hover{background:#f1f6f8;color:var(--navy)}.nav button.active{background:#e7f6f4;color:#087d78}.nav .ico{width:22px;text-align:center;font-size:17px}.sidebar-note{margin-top:30px;padding:14px;border-radius:14px;background:#f3f7fa;color:#718096;font-size:11px;line-height:1.8}.sidebar-note strong{color:var(--navy);display:block}.main{padding:27px 30px 45px;min-width:0}.pagehead{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:23px}.eyebrow{color:var(--teal);font-weight:800;font-size:11px;margin-bottom:7px}.pagehead h2{font-size:25px;margin:0;color:var(--navy);letter-spacing:-.5px}.pagehead p{color:var(--muted);margin:7px 0 0;font-size:12px}.btn{border:0;border-radius:11px;padding:10px 15px;font-weight:750;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .15s,filter .15s}.btn:active{transform:scale(.98)}.primary{background:var(--teal);color:#fff}.dark{background:var(--navy);color:#fff}.soft{background:#eaf5f4;color:#087c78}.outline{background:#fff;border:1px solid var(--line);color:#45576a}.danger{background:var(--redbg);color:var(--red)}.small{padding:7px 10px;border-radius:9px;font-size:11px}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:20px}.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:17px;box-shadow:0 4px 14px #17344f08}.stat-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px}.stat-icon{width:33px;height:33px;border-radius:11px;display:grid;place-items:center;background:#e6f6f4;color:#07847e;font-size:16px}.stat strong{display:block;font-size:28px;color:var(--navy);margin:12px 0 2px;line-height:1.1}.stat small{color:#98a5b2;font-size:10px}.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:19px;box-shadow:0 4px 14px #17344f05;margin-bottom:17px;min-width:0}.panelhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}.panelhead h3{font-size:15px;margin:0;color:var(--navy)}.panelhead small{color:var(--muted)}.grid-two{display:grid;grid-template-columns:1.25fr .75fr;gap:16px}.status-list{display:grid;gap:13px}.status-row{display:grid;grid-template-columns:90px 1fr 28px;gap:10px;align-items:center;font-size:11px;color:#68798a}.bar{height:8px;background:#edf1f4;border-radius:20px;overflow:hidden}.bar span{height:100%;display:block;border-radius:20px;background:var(--teal)}.status-count{font-weight:800;color:var(--navy);text-align:left}.tablewrap{overflow:auto;width:100%}table{width:100%;border-collapse:collapse;min-width:680px}th{background:#f7f9fb;color:#82909e;font-size:10px;text-align:right;padding:12px 11px;font-weight:800;white-space:nowrap}td{padding:12px 11px;border-bottom:1px solid #edf1f4;color:#405366;font-size:11px;vertical-align:middle}tbody tr:last-child td{border-bottom:0}.ref{font-weight:850;color:var(--navy);letter-spacing:.3px;direction:ltr;display:inline-block}.muted{color:#91a0ae}.badge{display:inline-flex;align-items:center;border-radius:30px;padding:5px 9px;font-size:10px;font-weight:800;white-space:nowrap}.b-new{background:#edf2f8;color:#60758a}.b-transit{background:#fff3df;color:#a86a13}.b-point{background:#e7f5ff;color:#3477a2}.b-delivered{background:var(--greenbg);color:var(--green)}.b-returned{background:#f1eaff;color:#8054a9}.b-problem{background:var(--redbg);color:var(--red)}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.field{display:grid;gap:7px;min-width:0}.field.full{grid-column:1/-1}.field label{font-size:11px;color:#526477;font-weight:800}.field input,.field select,.field textarea,.searchbox{width:100%;border:1px solid #dfe6ec;background:#fff;border-radius:10px;padding:11px 12px;color:var(--ink);outline:none;min-width:0}.field textarea{resize:vertical;min-height:84px}.field input:focus,.field select:focus,.field textarea:focus,.searchbox:focus{border-color:var(--teal);box-shadow:0 0 0 3px #16a6a11a}.hint{font-size:10px;color:#98a5b2}.formactions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}.empty{padding:28px 15px;text-align:center;color:#8493a2;font-size:12px}.empty b{display:block;color:var(--navy);font-size:14px;margin-bottom:5px}.rowtools{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.rowtools .searchbox{max-width:260px}.delivery-box{max-width:700px;margin:auto}.code-input{font-size:28px!important;letter-spacing:9px;text-align:center;font-weight:900;direction:ltr}.verification{margin-top:15px;padding:16px;border-radius:13px;background:#f5f8fa;border:1px dashed #d4e0e7}.info-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:12px 0}.info-item{background:#fff;border:1px solid var(--line);padding:10px;border-radius:10px}.info-item small{display:block;color:#8a98a6;font-size:10px;margin-bottom:4px}.info-item b{font-size:12px;color:var(--navy);overflow-wrap:anywhere}.notice{padding:13px 15px;border-radius:12px;background:#fff8e8;border:1px solid #f5e5bd;color:#86601f;font-size:11px;line-height:1.8;margin-bottom:17px}.notice.rednote{background:#fff1f1;border-color:#f5d4d4;color:#9c4148}.notice.green{background:#eaf8f2;border-color:#cceade;color:#27785e}.entity-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.entity-card{border:1px solid var(--line);border-radius:13px;padding:14px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.entity-card h4{margin:0 0 5px;color:var(--navy);font-size:13px}.entity-card p{margin:0;color:#82909d;font-size:10px;line-height:1.7;overflow-wrap:anywhere}.entity-actions{display:flex;gap:5px;flex-shrink:0}.metricline{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #edf1f4;font-size:11px}.metricline:last-child{border:0}.metricline b{color:var(--navy)}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:15px}.tab{border:1px solid var(--line);background:#fff;color:#637487;border-radius:30px;padding:8px 13px;font-size:11px;font-weight:750}.tab.active{background:var(--navy);color:#fff;border-color:var(--navy)}.footer-note{text-align:center;color:#a1acb8;font-size:10px;padding:18px 0}.toast{position:fixed;bottom:22px;left:22px;z-index:80;max-width:min(420px,calc(100vw - 44px));background:var(--navy);color:#fff;padding:13px 17px;border-radius:12px;box-shadow:var(--shadow);font-size:12px;opacity:0;transform:translateY(10px);pointer-events:none;transition:.2s}.toast.show{opacity:1;transform:translateY(0)}.modalback{position:fixed;inset:0;background:#10243a88;z-index:60;display:grid;place-items:center;padding:18px}.modal{width:min(470px,100%);background:#fff;border-radius:17px;padding:20px;box-shadow:0 20px 60px #10243a44}.modal h3{margin:0 0 14px;color:var(--navy)}.hidden{display:none!important}
-@media(max-width:1050px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-two{grid-template-columns:1fr}.workspace{grid-template-columns:205px minmax(0,1fr)}.main{padding:23px 20px 40px}}
-@media(max-width:700px){.topbar{height:62px;padding:0 15px}.brandmark{width:36px;height:36px;border-radius:12px}.brand h1{font-size:16px}.brand small{font-size:9px}.topmeta{gap:8px}.topmeta .date{display:none}.local-pill{font-size:9px;padding:6px 8px}.workspace{display:block;min-height:calc(100vh - 62px)}.sidebar{position:sticky;top:62px;z-index:15;padding:8px 9px;border:0;border-bottom:1px solid var(--line);overflow:auto;white-space:nowrap}.navlabel,.sidebar-note{display:none}.nav{display:flex;gap:5px}.nav button{display:inline-flex;padding:9px 11px;font-size:10px;gap:6px;flex:0 0 auto}.nav .ico{font-size:14px;width:auto}.main{padding:20px 13px 34px}.pagehead h2{font-size:21px}.pagehead{margin-bottom:17px}.cards{gap:9px}.stat{padding:13px;border-radius:13px}.stat strong{font-size:24px}.stat-top{font-size:10px}.stat-icon{width:29px;height:29px}.panel{padding:14px;border-radius:13px}.formgrid,.entity-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.rowtools{width:100%}.rowtools .searchbox{max-width:none;flex:1}.pagehead .btn{font-size:10px;padding:9px 11px}.code-input{font-size:24px!important}.info-grid{grid-template-columns:1fr 1fr}.toast{bottom:15px;left:12px}.formactions .btn{flex:1}.tablewrap{margin:0 -3px}}
-@media(max-width:370px){.cards{grid-template-columns:1fr 1fr}.nav button{padding:8px 9px}.info-grid{grid-template-columns:1fr}}
+:root{--navy:#10243a;--navy2:#1a3855;--teal:#16a6a1;--mint:#e5f7f4;--gold:#efb957;--ink:#1b2d40;--muted:#758599;--bg:#f2f5f8;--line:#e4eaf0;--white:#fff;--green:#19846c;--greenbg:#e6f6ef;--red:#bd4b52;--redbg:#fff0f0;--amber:#9a681c;--amberbg:#fff4df;--shadow:0 12px 35px #10243a0d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;font-size:14px}button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}.hidden{display:none!important}
+#screen{min-height:100vh}.topbar{height:72px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 25px;position:sticky;top:0;z-index:30;box-shadow:0 3px 18px #10243a22}.brand{display:flex;align-items:center;gap:11px}.brandmark{width:41px;height:41px;border-radius:14px;background:linear-gradient(145deg,#27c1b4,#087e83);display:grid;place-items:center;font-size:24px;font-weight:900}.brand h1{font-size:18px;margin:0;font-weight:850}.brand small{display:block;font-size:10px;color:#bbcad8;margin-top:3px}.top-actions{display:flex;align-items:center;gap:10px}.user-chip{font-size:11px;color:#d8e3ec;border:1px solid #ffffff28;border-radius:30px;padding:8px 11px;max-width:230px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.top-btn{background:#ffffff12;color:#fff;border:1px solid #ffffff28;border-radius:10px;padding:8px 11px;font-size:11px;font-weight:750}
+.layout{max-width:1500px;margin:auto;display:grid;grid-template-columns:225px minmax(0,1fr);min-height:calc(100vh - 72px)}.side{background:#fff;border-left:1px solid var(--line);padding:23px 13px}.side-label{color:#9aa7b4;font-size:10px;font-weight:850;padding:4px 12px 12px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:#53677b;text-align:right;padding:12px 13px;border-radius:11px;display:flex;align-items:center;gap:11px;font-weight:700;transition:.16s}.nav button:hover{background:#f3f7f9}.nav button.active{background:var(--mint);color:#087f79}.nav-ico{width:22px;text-align:center;font-size:17px}.side-note{margin-top:25px;padding:13px;background:#f4f7fa;border-radius:13px;font-size:10px;line-height:1.8;color:#8794a2}.side-note strong{color:var(--navy);display:block;font-size:11px}
+.main{padding:27px 28px 50px;min-width:0}.page-head{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;margin-bottom:22px}.eyebrow{font-size:10px;color:var(--teal);font-weight:900;margin-bottom:6px}.page-head h2{font-size:24px;color:var(--navy);margin:0;letter-spacing:-.4px}.page-head p{font-size:12px;color:var(--muted);margin:7px 0 0;line-height:1.8}
+.btn{border:0;border-radius:10px;padding:10px 14px;font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:transform .14s,filter .14s}.btn:active{transform:scale(.98)}.primary{background:var(--teal);color:white}.dark{background:var(--navy);color:white}.soft{background:#e8f5f3;color:#087c77}.outline{background:#fff;border:1px solid var(--line);color:#526477}.danger{background:var(--redbg);color:var(--red)}.small{font-size:10px;padding:7px 9px;border-radius:8px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:17px}.stat,.panel{background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:0 3px 13px #10243a05}.stat{padding:16px}.stat-top{display:flex;align-items:center;justify-content:space-between;color:#758599;font-size:11px}.stat-icon{width:32px;height:32px;display:grid;place-items:center;background:var(--mint);color:#07847e;border-radius:10px;font-size:16px}.stat strong{display:block;font-size:26px;color:var(--navy);margin:11px 0 2px}.stat small{font-size:10px;color:#99a5b1}.grid2{display:grid;grid-template-columns:1.2fr .8fr;gap:15px}.panel{padding:17px;margin-bottom:15px;min-width:0}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.panel-head h3{font-size:14px;color:var(--navy);margin:0}.panel-head small{font-size:10px;color:var(--muted)}.bars{display:grid;gap:12px}.bar-row{display:grid;grid-template-columns:95px 1fr 28px;align-items:center;gap:9px;color:#66798c;font-size:10px}.bar{height:8px;border-radius:20px;background:#edf1f4;overflow:hidden}.bar i{height:100%;display:block;border-radius:20px;background:var(--teal)}.bar-row b{text-align:left;color:var(--navy);font-size:11px}
+.tablewrap{width:100%;overflow:auto}table{width:100%;border-collapse:collapse;min-width:670px}th{text-align:right;background:#f7f9fb;color:#81909f;font-size:10px;padding:11px;white-space:nowrap}td{padding:11px;border-bottom:1px solid #edf1f4;color:#43566a;font-size:11px;vertical-align:middle}tbody tr:last-child td{border-bottom:0}.ref{font-weight:900;color:var(--navy);direction:ltr;display:inline-block}.muted{color:#8a99a8}.badge{display:inline-flex;padding:5px 9px;border-radius:30px;font-size:10px;font-weight:850;white-space:nowrap}.b-new{background:#edf2f7;color:#61778d}.b-transit{background:var(--amberbg);color:var(--amber)}.b-point{background:#e6f3ff;color:#3476a2}.b-delivered{background:var(--greenbg);color:var(--green)}.b-returned{background:#f2eaff;color:#7f56a6}.b-problem{background:var(--redbg);color:var(--red)}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.field{display:grid;gap:6px;min-width:0}.field.full{grid-column:1/-1}.field label{font-size:11px;font-weight:800;color:#53677a}.field input,.field select,.field textarea,.search{width:100%;border:1px solid #dfe6ec;border-radius:10px;padding:11px 12px;background:#fff;color:var(--ink);outline:none;min-width:0}.field input:focus,.field select:focus,.field textarea:focus,.search:focus{border-color:var(--teal);box-shadow:0 0 0 3px #16a6a119}.field textarea{min-height:80px;resize:vertical}.hint{font-size:10px;color:#8c9aa8;line-height:1.7}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.rowtools{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.notice{padding:13px 14px;border:1px solid #f1dfb8;background:#fff8e9;color:#85601d;border-radius:11px;font-size:11px;line-height:1.9;margin-bottom:14px}.notice.red{background:#fff1f1;border-color:#f1d3d3;color:#9d4248}.notice.green{background:#eaf8f2;border-color:#cdeadd;color:#24765c}.empty{text-align:center;color:#8b99a6;padding:24px 10px;font-size:11px}.entity-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.entity{border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;align-items:flex-start;justify-content:space-between;gap:9px}.entity h4{margin:0 0 4px;font-size:12px;color:var(--navy)}.entity p{margin:0;font-size:10px;color:#8493a1;line-height:1.7}.entity-actions{display:flex;gap:5px;flex-shrink:0}.codebox{font-size:28px;letter-spacing:9px;font-weight:950;color:var(--navy);direction:ltr;text-align:center;padding:14px;border-radius:12px;background:#f5f8fa;border:1px dashed #cad9e1}.info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}.info{border:1px solid var(--line);border-radius:10px;padding:10px;background:#fff}.info small{display:block;font-size:9px;color:#8795a2;margin-bottom:4px}.info b{font-size:11px;color:var(--navy);overflow-wrap:anywhere}.toast{position:fixed;left:18px;bottom:18px;z-index:90;background:var(--navy);color:#fff;border-radius:11px;padding:12px 16px;max-width:min(420px,calc(100vw - 36px));font-size:11px;box-shadow:var(--shadow);opacity:0;transform:translateY(10px);pointer-events:none;transition:.2s}.toast.show{opacity:1;transform:translateY(0)}
+.auth-wrap{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 85% 5%,#d9f4f0 0,transparent 30%),var(--bg)}.auth-card{width:min(430px,100%);background:#fff;border:1px solid var(--line);border-radius:20px;padding:25px;box-shadow:var(--shadow)}.auth-logo{text-align:center;margin-bottom:20px}.auth-logo .brandmark{margin:0 auto 11px;width:54px;height:54px;font-size:28px}.auth-logo h1{margin:0;color:var(--navy);font-size:21px}.auth-logo p{margin:6px 0 0;color:#8493a2;font-size:11px}.auth-card h2{font-size:16px;margin:0 0 15px;color:var(--navy)}.auth-card .btn{width:100%;margin-top:14px}.auth-foot{text-align:center;color:#98a5b1;font-size:10px;margin-top:15px;line-height:1.8}
+.metricline{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #edf1f4;font-size:11px}.metricline:last-child{border:0}.metricline b{color:var(--navy)}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:1fr}.layout{grid-template-columns:200px minmax(0,1fr)}.main{padding:22px 18px 40px}}
+@media(max-width:700px){.topbar{height:60px;padding:0 13px}.brandmark{width:35px;height:35px;border-radius:11px;font-size:20px}.brand h1{font-size:15px}.brand small{font-size:9px}.user-chip{display:none}.top-btn{padding:7px 9px;font-size:10px}.layout{display:block;min-height:calc(100vh - 60px)}.side{position:sticky;top:60px;z-index:20;padding:7px 8px;border:0;border-bottom:1px solid var(--line);overflow:auto;white-space:nowrap}.side-label,.side-note{display:none}.nav{display:flex;gap:4px}.nav button{padding:8px 10px;font-size:10px;gap:6px;flex:0 0 auto}.nav-ico{width:auto;font-size:14px}.main{padding:18px 12px 35px}.page-head h2{font-size:21px}.page-head p{font-size:11px}.panel{padding:13px;border-radius:13px}.stat{padding:12px;border-radius:12px}.stat strong{font-size:23px}.stat-top{font-size:10px}.stat-icon{width:28px;height:28px}.formgrid,.entity-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.actions .btn{flex:1}.rowtools{width:100%}.rowtools .search{flex:1;min-width:130px}.info-grid{grid-template-columns:1fr 1fr}.toast{left:11px;bottom:12px}}
 </style>
 </head>
 <body>
-<div class="app">
-<header class="topbar">
- <div class="brand"><div class="brandmark">↗</div><div><h1>مسار <span style="color:#6de0d4">MASAR</span></h1><small>إدارة الطرود ونقاط الاستلام</small></div></div>
- <div class="topmeta"><span class="date" id="today"></span><span class="local-pill">● يعمل محلياً على هذا الجهاز</span></div>
-</header>
-<div class="workspace">
-<aside class="sidebar">
- <div class="navlabel">القائمة الرئيسية</div>
- <nav class="nav" id="navigation">
-  <button class="active" data-page="dashboard"><span class="ico">▦</span>الرئيسية</button>
-  <button data-page="shipments"><span class="ico">▤</span>الطرود</button>
-  <button data-page="add"><span class="ico">＋</span>إضافة طرد</button>
-  <button data-page="delivery"><span class="ico">✓</span>تسليم طرد</button>
-  <button data-page="locations"><span class="ico">⌖</span>التجار والنقاط</button>
-  <button data-page="drivers"><span class="ico">♧</span>السائقون</button>
-  <button data-page="accounts"><span class="ico">◫</span>المستحقات</button>
-  <button data-page="settings"><span class="ico">⚙</span>الإعدادات</button>
- </nav>
- <div class="sidebar-note"><strong>مسار — نسخة تجريبية أولى</strong>هذه النسخة تحفظ البيانات على هذا المتصفح فقط. لا توجد مزامنة بين أجهزة البقالات أو السائقين.</div>
-</aside>
-<main class="main" id="appView"></main>
-</div>
-</div>
+<div id="screen"><div class="auth-wrap"><div class="auth-card"><div class="auth-logo"><div class="brandmark">↗</div><h1>مسار MASAR</h1><p>نظام إدارة الطرود ونقاط الاستلام</p></div><p>جارٍ تهيئة الاتصال الآمن...</p></div></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 "use strict";
-const STORAGE_KEY = "masar.parcels.v1";
-const STATUSES = ["new","in_transit","at_point","delivered","returned","problem"];
-const STATUS_LABELS = {new:"جديد",in_transit:"في النقل",at_point:"وصل إلى النقطة",delivered:"تم التسليم",returned:"مرتجع",problem:"مشكلة"};
-const STATUS_CLASSES = {new:"b-new",in_transit:"b-transit",at_point:"b-point",delivered:"b-delivered",returned:"b-returned",problem:"b-problem"};
-const blankState = () => ({schemaVersion:1,feeMRU:30,orders:[],merchants:[],points:[],drivers:[],events:[],usedCodes:[],settlements:[]});
-let state = blankState();
-let currentPage = "dashboard";
-let deliveryCandidate = null;
-let toastTimer = null;
-const $ = id => document.getElementById(id);
-const money = n => new Intl.NumberFormat("en-US",{maximumFractionDigits:0}).format(Number(n)||0) + " أوقية";
-const dateText = v => {const d = new Date(v); return Number.isNaN(d.getTime()) ? "—" : new Intl.DateTimeFormat("en-GB",{day:"2-digit",month:"2-digit",year:"numeric"}).format(d);};
-const dateTimeText = v => {const d = new Date(v); return Number.isNaN(d.getTime()) ? "—" : new Intl.DateTimeFormat("en-GB",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"}).format(d);};
-const now = () => new Date().toISOString();
-function notify(message){const box=$("toast");box.textContent=message;box.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>box.classList.remove("show"),3200);}
-function el(tag,text,cls){const node=document.createElement(tag);if(text!==undefined&&text!==null)node.textContent=String(text);if(cls)node.className=cls;return node;}
-function cell(row,value,cls){const td=el("td",value,cls);row.appendChild(td);return td;}
-function emptyRow(body,cols,message){const tr=el("tr");const td=el("td",null);td.colSpan=cols;td.appendChild(el("div",message,"empty"));tr.appendChild(td);body.appendChild(tr);}
-function saveState(){
- try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));return true;}
- catch(err){notify("تعذر حفظ البيانات على هذا الجهاز. صدّر نسخة احتياطية فوراً.");return false;}
+const SUPABASE_URL = "https://bvaytdbfjuqlocugohxn.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_TTN6L5LWx7H3UT-hP6PstQ_denMVTsA";
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+  auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+});
+const screen = document.getElementById("screen");
+const STATUS = {new:"جديد",in_transit:"في النقل",at_point:"وصل إلى النقطة",delivered:"تم التسليم",returned:"مرتجع",problem:"مشكلة"};
+const STATUS_CLASS = {new:"b-new",in_transit:"b-transit",at_point:"b-point",delivered:"b-delivered",returned:"b-returned",problem:"b-problem"};
+const ROLE_LABEL = {operator:"مشغّل / أدمن",pickup_point:"نقطة استلام / بقالة",driver:"سائق"};
+let session = null, profile = null, page = "dashboard", feeMRU = 30;
+let rows = {merchants:[],points:[],drivers:[],parcels:[],events:[],settlements:[],profiles:[]};
+let rtChannel = null, toastTimer = null, refreshTimer = null, verifiedDelivery = null;
+
+function el(tag, text, cls) {
+  const n = document.createElement(tag);
+  if (text !== undefined && text !== null) n.textContent = String(text);
+  if (cls) n.className = cls;
+  return n;
 }
-function isObject(v){return !!v&&typeof v==="object"&&!Array.isArray(v);}
-function validState(v){
- if(!isObject(v)||v.schemaVersion!==1)return false;
- const arrays=["orders","merchants","points","drivers","events","usedCodes","settlements"];
- if(!arrays.every(k=>Array.isArray(v[k])))return false;
- if(!Number.isFinite(Number(v.feeMRU))||Number(v.feeMRU)<0)return false;
- const refs=new Set(),codes=new Set();
- for(const o of v.orders){
-  if(!isObject(o)||typeof o.ref!=="string"||!o.ref||typeof o.code!=="string"||!/^[0-9]{6}$/.test(o.code)||!STATUSES.includes(o.status)||typeof o.merchantId!=="string"||typeof o.pointId!=="string"||!Number.isFinite(Number(o.feeMRU)))return false;
-  if(refs.has(o.ref)||codes.has(o.code))return false;refs.add(o.ref);codes.add(o.code);
- }
- if(v.usedCodes.some(c=>typeof c!=="string"||!/^[0-9]{6}$/.test(c)))return false;
- if(new Set(v.usedCodes).size!==v.usedCodes.length)return false;
- for(const c of codes)if(!v.usedCodes.includes(c))return false;
- for(const m of v.merchants)if(!isObject(m)||typeof m.id!=="string"||typeof m.name!=="string")return false;
- for(const p of v.points)if(!isObject(p)||typeof p.id!=="string"||typeof p.name!=="string")return false;
- for(const d of v.drivers)if(!isObject(d)||typeof d.id!=="string"||typeof d.name!=="string")return false;
- for(const s of v.settlements)if(!isObject(s)||typeof s.pointId!=="string"||!Number.isFinite(Number(s.amount))||Number(s.amount)<=0)return false;
- return true;
+function button(text, cls, handler) {
+  const b = el("button", text, "btn " + (cls || "outline"));
+  b.type = "button";
+  if (handler) b.addEventListener("click", handler);
+  return b;
 }
-function loadState(){
- try{
-  const raw=localStorage.getItem(STORAGE_KEY);
-  if(!raw){state=blankState();saveState();return;}
-  const parsed=JSON.parse(raw);
-  if(validState(parsed)){state=parsed;}else{state=blankState();notify("البيانات المحلية غير سليمة؛ لم يتم تحميلها. استورد نسخة احتياطية صحيحة.");}
- }catch(err){state=blankState();notify("تعذر قراءة التخزين المحلي في هذا المتصفح.");}
+function notify(text) {
+  const n = document.getElementById("toast");
+  n.textContent = text;
+  n.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => n.classList.remove("show"), 3200);
 }
-function uniqueId(prefix){if(crypto&&crypto.randomUUID)return prefix+"-"+crypto.randomUUID();return prefix+"-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,10);}
-function randomCode(){
- for(let i=0;i<200;i++){const n=new Uint32Array(1);crypto.getRandomValues(n);const code=String(100000+(n[0]%900000));if(!state.usedCodes.includes(code))return code;}
- throw new Error("تعذر إنشاء رمز فريد؛ أعد المحاولة.");
+function showError(error, fallback) {
+  const msg = error && error.message ? error.message : "";
+  const known = {
+    not_authorized:"ليست لديك صلاحية لتنفيذ هذا الإجراء.",
+    wrong_delivery_code:"رمز التسليم غير صحيح.",
+    parcel_not_found_or_wrong_code:"لم نجد طرداً مطابقاً في هذه النقطة أو أن الرمز غير صحيح.",
+    parcel_not_ready_or_already_delivered:"الطرد غير جاهز للتسليم أو سبق تسليمه.",
+    invalid_parcel_state:"حالة الطرد لا تسمح بهذه العملية.",
+    amount_exceeds_balance:"المبلغ أكبر من الرصيد المستحق.",
+    duplicate_reference_or_delivery_code:"المرجع أو رمز التسليم مستخدم من قبل؛ أنشئ رمزاً جديداً.",
+    cannot_demote_last_operator:"لا يمكن إزالة صلاحية آخر مشغّل في النظام."
+  };
+  const key = Object.keys(known).find(k => msg.includes(k));
+  notify(key ? known[key] : (msg || fallback || "حدث خطأ غير متوقع."));
 }
-function randomRef(){
- for(let i=0;i<200;i++){const n=new Uint32Array(1);crypto.getRandomValues(n);const ref="MSR-"+Date.now().toString(36).toUpperCase()+"-"+(n[0]%1679616).toString(36).toUpperCase().padStart(4,"0");if(!state.orders.some(o=>o.ref===ref))return ref;}
- throw new Error("تعذر إنشاء مرجع فريد؛ أعد المحاولة.");
+function money(n) { return new Intl.NumberFormat("en-US",{maximumFractionDigits:0}).format(Number(n)||0) + " MRU"; }
+function dateTime(v) {
+  if (!v) return "—";
+  const d = new Date(v);
+  return Number.isNaN(d.getTime()) ? "—" : new Intl.DateTimeFormat("en-GB",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"}).format(d);
 }
-function addEvent(type,order,extra){
- state.events.push({id:uniqueId("EV"),type,ref:order?order.ref:"",at:now(),details:extra&&extra.details?extra.details:"",driverId:extra&&extra.driverId?extra.driverId:"",from:extra&&extra.from?extra.from:"",to:extra&&extra.to?extra.to:"",recipient:extra&&extra.recipient?extra.recipient:"",seal:extra&&extra.seal?extra.seal:""});
+function statusBadge(status) { return el("span", STATUS[status] || status, "badge " + (STATUS_CLASS[status] || "b-new")); }
+function field(labelText, input, full) {
+  const wrap = el("div", null, "field" + (full ? " full" : ""));
+  wrap.appendChild(el("label", labelText));
+  wrap.appendChild(input);
+  return wrap;
 }
-function merchantName(id){const x=state.merchants.find(m=>m.id===id);return x?x.name:"تاجر محذوف";}
-function pointName(id){const x=state.points.find(p=>p.id===id);return x?x.name:"نقطة محذوفة";}
-function driverName(id){const x=state.drivers.find(d=>d.id===id);return x?x.name:"—";}
-function setOptions(select,items,placeholder,labelFn){
- select.replaceChildren();const first=el("option",placeholder);first.value="";select.appendChild(first);
- for(const item of items){const op=el("option",labelFn(item));op.value=item.id;select.appendChild(op);}
+function input(type, placeholder, required) {
+  const n = el("input");
+  n.type = type || "text";
+  n.placeholder = placeholder || "";
+  if (required) n.required = true;
+  return n;
 }
-function pageHead(kicker,title,desc,actionText,actionPage){
- const box=el("div",null,"pagehead");const left=el("div");left.appendChild(el("div",kicker,"eyebrow"));left.appendChild(el("h2",title));left.appendChild(el("p",desc));box.appendChild(left);
- if(actionText){const b=el("button",actionText,"btn primary");b.type="button";b.addEventListener("click",()=>go(actionPage));box.appendChild(b);}return box;
+function select(options, placeholder) {
+  const n = el("select");
+  const first = el("option", placeholder || "اختر");
+  first.value = "";
+  n.appendChild(first);
+  options.forEach(o => {
+    const op = el("option", o.label);
+    op.value = o.value;
+    n.appendChild(op);
+  });
+  return n;
 }
-function panel(title,sub){const p=el("section",null,"panel");const h=el("div",null,"panelhead");const t=el("h3",title);h.appendChild(t);if(sub)h.appendChild(el("small",sub));p.appendChild(h);return p;}
-function addStatusBadge(parent,status){parent.appendChild(el("span",STATUS_LABELS[status]||"غير معروف","badge "+(STATUS_CLASSES[status]||"b-new")));}
-function go(page){currentPage=page;deliveryCandidate=null;document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));render();}
-function render(){
- const view=$("appView");view.replaceChildren();
- const pages={dashboard:renderDashboard,shipments:renderShipments,add:renderAdd,delivery:renderDelivery,locations:renderLocations,drivers:renderDrivers,accounts:renderAccounts,settings:renderSettings};
- (pages[currentPage]||renderDashboard)(view);
- document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===currentPage));
+function panel(title, subtitle) {
+  const p = el("section", null, "panel");
+  const h = el("div", null, "panel-head");
+  h.appendChild(el("h3", title));
+  if (subtitle) h.appendChild(el("small", subtitle));
+  p.appendChild(h);
+  return p;
 }
-function renderDashboard(root){
- root.appendChild(pageHead("لوحة المتابعة","مرحباً بك في مسار","نظرة سريعة على حركة الطرود والتسليمات والمستحقات.","＋ إضافة طرد","add"));
- const counts={};STATUSES.forEach(s=>counts[s]=state.orders.filter(o=>o.status===s).length);
- const delivered=counts.delivered||0;const due=pointTotals().reduce((a,x)=>a+x.balance,0);
- const cards=[["إجمالي الطرود",state.orders.length,"كل الطرود المسجلة","▤"],["بانتظار الوصول",counts.in_transit+counts.at_point,"في النقل أو في نقطة الاستلام","⇢"],["تم تسليمها",delivered,"التسليمات الموثقة فقط","✓"],["مستحقات النقاط",money(due),"بعد خصم التسويات المسجلة","◫"]];
- const c=el("div",null,"cards");
- cards.forEach((item,i)=>{const s=el("div",null,"stat");const top=el("div",null,"stat-top");top.appendChild(el("span",item[0]));top.appendChild(el("span",item[3],"stat-icon"));s.appendChild(top);s.appendChild(el("strong",item[1]));s.appendChild(el("small",item[2]));c.appendChild(s);});root.appendChild(c);
- const grid=el("div",null,"grid-two");
- const statusPanel=panel("حالة الطرود","التوزيع الحالي");const list=el("div",null,"status-list");
- const total=Math.max(1,state.orders.length);
- STATUSES.forEach(s=>{const r=el("div",null,"status-row");r.appendChild(el("span",STATUS_LABELS[s]));const bar=el("div",null,"bar");const span=el("span");span.style.width=(counts[s]/total*100)+"%";bar.appendChild(span);r.appendChild(bar);r.appendChild(el("b",counts[s],"status-count"));list.appendChild(r);});
- statusPanel.appendChild(list);grid.appendChild(statusPanel);
- const quick=panel("الوصول السريع","إجراءات يومية");const actions=[["تسجيل طرد جديد","add"],["تأكيد تسليم طرد","delivery"],["مراجعة المستحقات","accounts"],["إدارة نقاط الاستلام","locations"]];
- actions.forEach(a=>{const b=el("button",a[0]+"  ←","btn outline");b.style.width="100%";b.style.justifyContent="space-between";b.style.marginBottom="8px";b.addEventListener("click",()=>go(a[1]));quick.appendChild(b);});grid.appendChild(quick);root.appendChild(grid);
- const recent=panel("أحدث الطرود","آخر 6 سجلات");const wrap=el("div",null,"tablewrap");const table=el("table");const thead=el("thead");const tr=el("tr");["المرجع","التاجر","نقطة الاستلام","الحالة","تاريخ التسجيل"].forEach(x=>tr.appendChild(el("th",x)));thead.appendChild(tr);table.appendChild(thead);const body=el("tbody");
- state.orders.slice().sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt))).slice(0,6).forEach(o=>{const r=el("tr");cell(r,o.ref,"ref");cell(r,merchantName(o.merchantId));cell(r,pointName(o.pointId));const st=el("td");addStatusBadge(st,o.status);r.appendChild(st);cell(r,dateText(o.createdAt));body.appendChild(r);});
- if(!body.children.length)emptyRow(body,5,"لا توجد طرود بعد. ابدأ بتسجيل أول طرد.");table.appendChild(body);wrap.appendChild(table);recent.appendChild(wrap);root.appendChild(recent);
+function pageHead(kicker, title, desc, actionText, action) {
+  const h = el("div", null, "page-head");
+  const left = el("div");
+  left.append(el("div", kicker, "eyebrow"), el("h2", title), el("p", desc));
+  h.appendChild(left);
+  if (actionText) h.appendChild(button(actionText, "primary", action));
+  return h;
 }
-function renderShipments(root){
- root.appendChild(pageHead("إدارة الشحنات","سجل الطرود","تابع حركة كل طرد. لا يمكن تسجيل التسليم من هذه الشاشة؛ استخدم شاشة التسليم برمز التحقق."));
- const p=panel("جميع الطرود",state.orders.length+" طرد");const tools=el("div",null,"rowtools");const search=el("input");search.className="searchbox";search.placeholder="ابحث بالمرجع أو الرمز أو المستلم...";search.setAttribute("aria-label","بحث في الطرود");tools.appendChild(search);
- const filter=el("select");filter.className="searchbox";filter.style.maxWidth="190px";const op0=el("option","كل الحالات");op0.value="";filter.appendChild(op0);STATUSES.forEach(s=>{const op=el("option",STATUS_LABELS[s]);op.value=s;filter.appendChild(op);});tools.appendChild(filter);p.appendChild(tools);
- const wrap=el("div",null,"tablewrap");wrap.style.marginTop="12px";const table=el("table");const head=el("thead");const tr=el("tr");["المرجع","التاجر","النقطة","المستلم / الهاتف","الحالة","السائق","الإجراء"].forEach(x=>tr.appendChild(el("th",x)));head.appendChild(tr);table.appendChild(head);const body=el("tbody");table.appendChild(body);wrap.appendChild(table);p.appendChild(wrap);root.appendChild(p);
- const fill=()=>{body.replaceChildren();const q=search.value.trim().toLowerCase(),f=filter.value;const items=state.orders.filter(o=>(!f||o.status===f)&&(!q||[o.ref,o.code,o.recipient,o.receiverPhone,merchantName(o.merchantId),pointName(o.pointId)].join(" ").toLowerCase().includes(q))).sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)));
- if(!items.length){emptyRow(body,7,"لا توجد نتائج مطابقة.");return;}
- items.forEach(o=>{const r=el("tr");cell(r,o.ref,"ref");cell(r,merchantName(o.merchantId));cell(r,pointName(o.pointId));cell(r,[o.recipient||"—",o.receiverPhone||""].filter(Boolean).join(" · "));const st=el("td");addStatusBadge(st,o.status);r.appendChild(st);cell(r,driverName(o.currentDriverId));const act=el("td");act.appendChild(actionForOrder(o));r.appendChild(act);body.appendChild(r);});
- };search.addEventListener("input",fill);filter.addEventListener("change",fill);fill();
+function table(headers) {
+  const wrap = el("div", null, "tablewrap");
+  const t = el("table"), head = el("thead"), row = el("tr");
+  headers.forEach(x => row.appendChild(el("th", x)));
+  head.appendChild(row);
+  t.appendChild(head);
+  const body = el("tbody");
+  t.appendChild(body);
+  wrap.appendChild(t);
+  return {wrap, body};
 }
-function actionForOrder(o){
- const box=el("div",null,"rowtools");
- if(o.status==="new"||o.status==="returned"||o.status==="problem"){
-  const sel=el("select");sel.className="searchbox";sel.style.minWidth="110px";setOptions(sel,state.drivers.filter(d=>d.active!==false),"اختر السائق",d=>d.name);sel.style.maxWidth="130px";box.appendChild(sel);
-  const b=el("button","بدء النقل","btn soft small");b.addEventListener("click",()=>{if(!sel.value){notify("اختر السائق أولاً.");return;}changeToTransit(o.ref,sel.value);});box.appendChild(b);
-  if(o.status!=="problem"){const pr=el("button","مشكلة","btn danger small");pr.addEventListener("click",()=>markIssue(o.ref,"problem"));box.appendChild(pr);}
- }else if(o.status==="in_transit"){
-  const b=el("button","وصل للنقطة","btn soft small");b.addEventListener("click",()=>arriveAtPoint(o.ref));box.appendChild(b);
-  const pr=el("button","مشكلة","btn danger small");pr.addEventListener("click",()=>markIssue(o.ref,"problem"));box.appendChild(pr);
- }else if(o.status==="at_point"){box.appendChild(el("span","بانتظار رمز التسليم","muted"));}
- else if(o.status==="delivered"){box.appendChild(el("span","مغلق ✓","muted"));}
- else{box.appendChild(el("span","—","muted"));}
- if(o.status!=="delivered"&&o.status!=="returned"){const ret=el("button","مرتجع","btn danger small");ret.addEventListener("click",()=>markIssue(o.ref,"returned"));box.appendChild(ret);}
- return box;
+function td(row, value, cls) {
+  const cell = el("td", value, cls);
+  row.appendChild(cell);
+  return cell;
 }
-function changeToTransit(ref,driverId){
- const o=state.orders.find(x=>x.ref===ref);if(!o||o.status==="delivered"){notify("لا يمكن نقل هذا الطرد.");return;}
- const old=o.status;o.status="in_transit";o.currentDriverId=driverId;o.updatedAt=now();addEvent("transport",o,{driverId,from:old,to:"in_transit",details:"تسجيل طرد ضمن حمولة السائق"});saveState();notify("تم تسجيل الطرد ضمن حمولة السائق.");render();
+function empty(body, count, message) {
+  const tr = el("tr"), cell = el("td");
+  cell.colSpan = count;
+  cell.appendChild(el("div", message, "empty"));
+  tr.appendChild(cell);
+  body.appendChild(tr);
 }
-function arriveAtPoint(ref){
- const o=state.orders.find(x=>x.ref===ref);if(!o||o.status!=="in_transit"){notify("لا يمكن تنفيذ هذا الانتقال.");return;}
- const old=o.status;o.status="at_point";o.updatedAt=now();addEvent("arrival",o,{driverId:o.currentDriverId,from:old,to:"at_point",details:"تأكيد وصول الطرد إلى نقطة الاستلام"});saveState();notify("تم تأكيد وصول الطرد إلى النقطة.");render();
+function merchantName(id) {
+  const m = rows.merchants.find(x => x.id === id);
+  return m ? m.name : "تاجر";
 }
-function markIssue(ref,status){
- const o=state.orders.find(x=>x.ref===ref);if(!o||o.status==="delivered"||!["problem","returned"].includes(status)){notify("لا يمكن تغيير حالة هذا الطرد.");return;}
- const old=o.status;o.status=status;o.updatedAt=now();addEvent(status,o,{from:old,to:status,details:status==="problem"?"تسجيل مشكلة":"تسجيل مرتجع"});saveState();notify("تم تحديث حالة الطرد.");render();
+function pointName(id) {
+  const p = rows.points.find(x => x.id === id);
+  return p ? p.name : "نقطة استلام";
 }
-function renderAdd(root){
- root.appendChild(pageHead("تسجيل شحنة","إضافة طرد جديد","أنشئ مرجعاً ورمز تسليم فريدين تلقائياً لكل طرد."));
- if(!state.merchants.length||!state.points.length){const n=el("div","أضف تاجراً ونقطة استلام أولاً حتى تتمكن من تسجيل الطرود.","notice");root.appendChild(n);const b=el("button","إدارة التجار والنقاط","btn primary");b.addEventListener("click",()=>go("locations"));root.appendChild(b);return;}
- const p=panel("بيانات الطرد","الحقول المميزة مطلوبة");const form=el("form");form.id="addOrderForm";const grid=el("div",null,"formgrid");
- const fields=[["التاجر","merchantId","select"],["نقطة الاستلام","pointId","select"],["اسم المستلم","recipient","text"],["رقم هاتف المستلم","receiverPhone","tel"],["وصف المحتويات","description","text"],["السائق (اختياري عند التسجيل)","driverId","select"]];
- fields.forEach(f=>{const wrap=el("div",null,"field");const label=el("label",f[0]);label.htmlFor="ord-"+f[1];wrap.appendChild(label);let input;if(f[2]==="select"){input=el("select");if(f[1]==="merchantId")setOptions(input,state.merchants,"اختر التاجر",x=>x.name);if(f[1]==="pointId")setOptions(input,state.points,"اختر نقطة الاستلام",x=>x.name);if(f[1]==="driverId")setOptions(input,state.drivers.filter(x=>x.active!==false),"بدون تحديد",x=>x.name);}else{input=el("input");input.type=f[2];if(f[1]==="receiverPhone")input.placeholder="+222...";}input.id="ord-"+f[1];input.name=f[1];if(["merchantId","pointId","recipient"].includes(f[1]))input.required=true;wrap.appendChild(input);grid.appendChild(wrap);});
- const note=el("div",null,"field full");note.appendChild(el("label","ملاحظات إضافية"));const textarea=el("textarea");textarea.name="notes";textarea.placeholder="تفاصيل مساعدة للسائق أو نقطة الاستلام (اختياري)";note.appendChild(textarea);grid.appendChild(note);form.appendChild(grid);
- const hint=el("div","سيُحفظ الطرد بحالة «جديد». لا يُحتسب أي مستحق لنقطة الاستلام إلا بعد توثيق التسليم.","hint");hint.style.marginTop="13px";form.appendChild(hint);const actions=el("div",null,"formactions");const submit=el("button","حفظ الطرد وإنشاء الرمز","btn primary");submit.type="submit";const clear=el("button","مسح الحقول","btn outline");clear.type="reset";actions.append(submit,clear);form.appendChild(actions);p.appendChild(form);root.appendChild(p);
- form.addEventListener("submit",e=>{e.preventDefault();const data=new FormData(form);const merchantId=String(data.get("merchantId")||"");const pointId=String(data.get("pointId")||"");const recipient=String(data.get("recipient")||"").trim();if(!state.merchants.some(x=>x.id===merchantId)||!state.points.some(x=>x.id===pointId)||!recipient){notify("تحقق من التاجر والنقطة واسم المستلم.");return;}
- try{const code=randomCode();const order={ref:randomRef(),code,merchantId,pointId,recipient,receiverPhone:String(data.get("receiverPhone")||"").trim(),description:String(data.get("description")||"").trim(),notes:String(data.get("notes")||"").trim(),status:"new",currentDriverId:String(data.get("driverId")||""),feeMRU:Number(state.feeMRU),createdAt:now(),updatedAt:now(),delivery:null};state.orders.push(order);state.usedCodes.push(code);addEvent("created",order,{details:"إنشاء طرد جديد"});saveState();showCreated(order); }catch(err){notify(err.message||"تعذر إنشاء الطرد.");}
- });
+function driverName(id) {
+  const d = rows.drivers.find(x => x.id === id);
+  return d ? d.full_name : "—";
 }
-function showCreated(order){
- const root=$("appView");root.replaceChildren();root.appendChild(pageHead("تم إنشاء الطرد","تم تسجيل الطرد بنجاح","احتفظ برمز التسليم؛ سيحتاجه المستلم عند استلام الطرد."));
- const p=panel("بيانات الطرد الجديدة","لا تشارك رمز التسليم إلا مع المستلم");const info=el("div",null,"info-grid");
- [["المرجع",order.ref],["رمز التسليم",order.code],["التاجر",merchantName(order.merchantId)],["نقطة الاستلام",pointName(order.pointId)]].forEach(x=>{const d=el("div",null,"info-item");d.appendChild(el("small",x[0]));d.appendChild(el("b",x[1]));info.appendChild(d);});p.appendChild(info);
- const warn=el("div","رمز التسليم فريد ولا يعاد استخدامه حتى بعد إغلاق الطرد. لا يمكن إتمام التسليم دون هذا الرمز.","notice");p.appendChild(warn);
- const actions=el("div",null,"formactions");const copy=el("button","نسخ بيانات الطرد","btn primary");copy.addEventListener("click",()=>{const text="مسار - بيانات الطرد\nالمرجع: "+order.ref+"\nرمز التسليم: "+order.code+"\nالتاجر: "+merchantName(order.merchantId)+"\nالنقطة: "+pointName(order.pointId);if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(()=>notify("تم نسخ البيانات."),()=>notify("تعذر النسخ؛ انسخ الرمز يدوياً."));else notify("انسخ الرمز يدوياً: "+order.code);});actions.appendChild(copy);const list=el("button","العودة إلى الطرود","btn outline");list.addEventListener("click",()=>go("shipments"));actions.appendChild(list);p.appendChild(actions);root.appendChild(p);
+function sortNewest(a,b) { return String(b.created_at||"").localeCompare(String(a.created_at||"")); }
+
+function renderLogin(message) {
+  screen.replaceChildren();
+  const wrap = el("div", null, "auth-wrap");
+  const card = el("div", null, "auth-card");
+  const logo = el("div", null, "auth-logo");
+  logo.append(el("div","↗","brandmark"), el("h1","مسار MASAR"), el("p","نظام إدارة الطرود ونقاط الاستلام"));
+  card.appendChild(logo);
+  card.appendChild(el("h2","تسجيل الدخول"));
+  if (message) card.appendChild(el("div",message,"notice"));
+  const form = el("form");
+  const email = input("email","البريد الإلكتروني",true);
+  email.autocomplete = "username";
+  const password = input("password","كلمة المرور",true);
+  password.autocomplete = "current-password";
+  form.append(field("البريد الإلكتروني",email),field("كلمة المرور",password));
+  const submit = el("button","دخول إلى مسار","btn primary");
+  submit.type = "submit";
+  form.appendChild(submit);
+  form.addEventListener("submit", async ev => {
+    ev.preventDefault();
+    submit.disabled = true;
+    submit.textContent = "جارٍ تسجيل الدخول...";
+    const result = await sb.auth.signInWithPassword({email:email.value.trim(),password:password.value});
+    submit.disabled = false;
+    submit.textContent = "دخول إلى مسار";
+    if (result.error) { showError(result.error,"تعذر تسجيل الدخول."); return; }
+    await startSession(result.data.session);
+  });
+  card.appendChild(form);
+  card.appendChild(el("div","الحسابات ينشئها مسؤول النظام من لوحة Supabase. لا يوجد تسجيل مفتوح للعامة.","auth-foot"));
+  wrap.appendChild(card);
+  screen.appendChild(wrap);
 }
-function renderDelivery(root){
- root.appendChild(pageHead("تسليم آمن","تأكيد تسليم طرد","لا يكفي وجود الطرد في النقطة؛ يجب مطابقة الرمز وتسجيل اسم المستلم وحالة الختم."));
- const warn=el("div","لا يتم اعتماد التسليم إلا للطرد الذي حالته «وصل إلى النقطة». بعد التأكيد يُغلق سجل الطرد ولا يمكن تكرار التسليم أو إعادته إلى حالة سابقة.","notice rednote");root.appendChild(warn);
- const p=panel("التحقق من رمز التسليم","أدخل الرمز المكوّن من 6 أرقام");p.classList.add("delivery-box");const form=el("form");form.id="verifyForm";const field=el("div",null,"field");field.appendChild(el("label","رمز التسليم"));const input=el("input");input.id="deliveryCode";input.className="code-input";input.inputMode="numeric";input.maxLength=6;input.pattern="[0-9]{6}";input.placeholder="000000";input.required=true;field.appendChild(input);form.appendChild(field);const b=el("button","التحقق من الطرد","btn dark");b.type="submit";b.style.width="100%";b.style.marginTop="13px";form.appendChild(b);p.appendChild(form);const result=el("div",null,"verification hidden");result.id="deliveryResult";p.appendChild(result);root.appendChild(p);
- form.addEventListener("submit",e=>{e.preventDefault();const code=input.value.trim();const order=state.orders.find(o=>o.code===code);deliveryCandidate=null;result.replaceChildren();result.classList.remove("hidden");
- if(!/^[0-9]{6}$/.test(code)){result.appendChild(el("b","الرمز يجب أن يتكون من 6 أرقام."));return;}
- if(!order){result.appendChild(el("b","لم يتم العثور على طرد بهذا الرمز."));return;}
- if(order.status==="delivered"){result.appendChild(el("b","هذا الطرد مسجّل بالفعل على أنه تم تسليمه."));return;}
- if(order.status!=="at_point"){result.appendChild(el("b","لا يمكن التسليم الآن. حالة الطرد الحالية: "+STATUS_LABELS[order.status]));return;}
- deliveryCandidate=order.ref;result.appendChild(el("div","تم العثور على الطرد. راجع البيانات قبل اعتماد التسليم.","notice green"));
- const details=el("div",null,"info-grid");[["المرجع",order.ref],["التاجر",merchantName(order.merchantId)],["نقطة الاستلام",pointName(order.pointId)],["المستلم المسجل",order.recipient]].forEach(x=>{const d=el("div",null,"info-item");d.append(el("small",x[0]),el("b",x[1]));details.appendChild(d);});result.appendChild(details);
- const confirm=el("form");confirm.id="confirmDeliveryForm";const g=el("div",null,"formgrid");
- const recWrap=el("div",null,"field");recWrap.appendChild(el("label","اسم الشخص الذي استلم فعلياً"));const rec=el("input");rec.name="actualRecipient";rec.required=true;rec.value=order.recipient;recWrap.appendChild(rec);g.appendChild(recWrap);
- const sealWrap=el("div",null,"field");sealWrap.appendChild(el("label","حالة الختم"));const seal=el("select");seal.name="seal";["سليم","متضرر","لا يوجد ختم"].forEach(x=>{const op=el("option",x);op.value=x;seal.appendChild(op);});sealWrap.appendChild(seal);g.appendChild(sealWrap);confirm.appendChild(g);
- const submit=el("button","اعتماد التسليم نهائياً","btn primary");submit.type="submit";submit.style.width="100%";submit.style.marginTop="13px";confirm.appendChild(submit);result.appendChild(confirm);
- confirm.addEventListener("submit",ev=>{ev.preventDefault();const fresh=state.orders.find(o=>o.ref===deliveryCandidate);const actual=rec.value.trim();if(!fresh||fresh.status!=="at_point"||!actual){notify("تغيرت حالة الطرد أو أن اسم المستلم غير صالح.");return;}
- fresh.status="delivered";fresh.updatedAt=now();fresh.delivery={recipient:actual,seal:seal.value,at:now()};addEvent("delivered",fresh,{recipient:actual,seal:seal.value,from:"at_point",to:"delivered",details:"تسليم مؤكد برمز صحيح"});saveState();notify("تم توثيق التسليم بنجاح.");deliveryCandidate=null;go("shipments");
- });
- });
+function renderNoProfile() {
+  screen.replaceChildren();
+  const wrap = el("div",null,"auth-wrap"), card=el("div",null,"auth-card");
+  const logo=el("div",null,"auth-logo");
+  logo.append(el("div","↗","brandmark"),el("h1","مسار MASAR"),el("p","تم تسجيل الدخول، لكن لم يُسند دور لهذا الحساب بعد."));
+  card.appendChild(logo);
+  card.appendChild(el("div","يجب على مسؤول النظام إضافة هذا الحساب إلى جدول profiles وتحديد أحد الأدوار الثلاثة قبل استخدام التطبيق.","notice"));
+  const id=el("div",session.user.id,"codebox");id.style.fontSize="12px";id.style.letterSpacing="0";id.style.overflowWrap="anywhere";card.append(el("div","معرّف حسابك في Supabase","hint"),id);
+  const acts=el("div",null,"actions");
+  acts.append(button("نسخ معرّف الحساب","primary",()=>copyText(session.user.id)));
+  acts.append(button("تسجيل الخروج","outline",signOut));
+  card.appendChild(acts);wrap.appendChild(card);screen.appendChild(wrap);
 }
-function renderLocations(root){
- root.appendChild(pageHead("الشبكة","التجار ونقاط الاستلام","أضف التجار ونقاط الاستلام التي تتعامل معها. لا يمكن حذف جهة مرتبطة بطرود مسجلة."));
- const grid=el("div",null,"grid-two");
- const mPanel=panel("إضافة تاجر","جهة إرسال الطرد");const mf=el("form");mf.className="formgrid";const mn=el("input");mn.placeholder="اسم التاجر أو الشركة";mn.required=true;mn.id="merchantName";const mp=el("input");mp.placeholder="رقم الهاتف (اختياري)";mp.id="merchantPhone";const m1=fieldWrap("اسم التاجر",mn);const m2=fieldWrap("الهاتف",mp);mf.append(m1,m2);const mb=el("button","إضافة التاجر","btn primary");mb.type="submit";mb.style.gridColumn="1/-1";mf.appendChild(mb);mPanel.appendChild(mf);grid.appendChild(mPanel);
- const pPanel=panel("إضافة نقطة استلام","البقالة أو موقع الاستلام");const pf=el("form");pf.className="formgrid";const pn=el("input");pn.placeholder="اسم البقالة / النقطة";pn.required=true;const pp=el("input");pp.placeholder="الحي أو العنوان";const pt=el("input");pt.placeholder="رقم الهاتف (اختياري)";pf.append(fieldWrap("اسم النقطة",pn),fieldWrap("الموقع / الحي",pp),fieldWrap("الهاتف",pt));const pb=el("button","إضافة نقطة استلام","btn primary");pb.type="submit";pb.style.gridColumn="1/-1";pf.appendChild(pb);pPanel.appendChild(pf);grid.appendChild(pPanel);root.appendChild(grid);
- mf.addEventListener("submit",e=>{e.preventDefault();const name=mn.value.trim();if(!name)return;state.merchants.push({id:uniqueId("MER"),name,phone:mp.value.trim(),active:true,createdAt:now()});addEvent("merchant_added",null,{details:name});saveState();notify("تمت إضافة التاجر.");render();});
- pf.addEventListener("submit",e=>{e.preventDefault();const name=pn.value.trim();if(!name)return;state.points.push({id:uniqueId("PNT"),name,address:pp.value.trim(),phone:pt.value.trim(),active:true,createdAt:now()});addEvent("point_added",null,{details:name});saveState();notify("تمت إضافة نقطة الاستلام.");render();});
- const mlist=panel("قائمة التجار",state.merchants.length+" تاجر");const mg=el("div",null,"entity-grid");state.merchants.forEach(m=>mg.appendChild(entityCard(m,"merchant")));if(!state.merchants.length)mg.appendChild(el("div","لم تتم إضافة تجار بعد.","empty"));mlist.appendChild(mg);root.appendChild(mlist);
- const plist=panel("قائمة نقاط الاستلام",state.points.length+" نقطة");const pg=el("div",null,"entity-grid");state.points.forEach(p=>pg.appendChild(entityCard(p,"point")));if(!state.points.length)pg.appendChild(el("div","لم تتم إضافة نقاط استلام بعد.","empty"));plist.appendChild(pg);root.appendChild(plist);
+function copyText(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(()=>notify("تم النسخ."),()=>notify("تعذر النسخ تلقائياً."));
+  } else notify("انسخ النص يدوياً.");
 }
-function fieldWrap(label,input){const w=el("div",null,"field");w.appendChild(el("label",label));w.appendChild(input);return w;}
-function entityCard(item,type){
- const c=el("div",null,"entity-card");const info=el("div");info.appendChild(el("h4",item.name));info.appendChild(el("p",type==="merchant"?(item.phone||"لا يوجد هاتف"):[item.address||"لا يوجد عنوان",item.phone||""].filter(Boolean).join(" · ")));c.appendChild(info);const actions=el("div",null,"entity-actions");
- const edit=el("button","تعديل","btn outline small");edit.addEventListener("click",()=>editEntity(item.id,type));actions.appendChild(edit);
- const used=type==="merchant"?state.orders.some(o=>o.merchantId===item.id):state.orders.some(o=>o.pointId===item.id);
- const del=el("button","حذف","btn danger small");del.disabled=used;del.title=used?"لا يمكن الحذف لوجود طرود مرتبطة":"حذف الجهة";del.addEventListener("click",()=>{if(used)return;if(!confirm("هل تريد حذف "+item.name+"؟"))return;const key=type==="merchant"?"merchants":"points";state[key]=state[key].filter(x=>x.id!==item.id);saveState();notify("تم الحذف.");render();});actions.appendChild(del);c.appendChild(actions);return c;
+async function startSession(nextSession) {
+  session = nextSession;
+  screen.replaceChildren(el("div","جارٍ تحميل بيانات مسار...","empty"));
+  const result = await sb.from("profiles")
+    .select("user_id,full_name,role,pickup_point_id,driver_id")
+    .eq("user_id",session.user.id).maybeSingle();
+  if (result.error) { showError(result.error,"تعذر قراءة صلاحيات الحساب."); return; }
+  profile = result.data;
+  if (!profile) { renderNoProfile(); return; }
+  await refreshData(false);
+  renderShell();
+  connectRealtime();
 }
-function editEntity(id,type){
- const key=type==="merchant"?"merchants":"points";const item=state[key].find(x=>x.id===id);if(!item)return;const name=prompt("اسم الجهة:",item.name);if(name===null)return;if(!name.trim()){notify("الاسم مطلوب.");return;}item.name=name.trim();
- if(type==="merchant"){const phone=prompt("رقم الهاتف:",item.phone||"");if(phone!==null)item.phone=phone.trim();}
- else{const address=prompt("العنوان أو الحي:",item.address||"");if(address!==null)item.address=address.trim();const phone=prompt("رقم الهاتف:",item.phone||"");if(phone!==null)item.phone=phone.trim();}
- saveState();notify("تم تحديث البيانات.");render();
+async function signOut() {
+  if (rtChannel) { await sb.removeChannel(rtChannel); rtChannel=null; }
+  await sb.auth.signOut();
+  session=null;profile=null;rows={merchants:[],points:[],drivers:[],parcels:[],events:[],settlements:[],profiles:[]};
+  renderLogin();
 }
-function renderDrivers(root){
- root.appendChild(pageHead("فريق التوصيل","السائقون","سجل السائقين وراجع عدد مرات تحميل الطرود المسجلة لكل سائق."));
- const p=panel("إضافة سائق","بيانات الاتصال");const f=el("form");f.className="formgrid";const name=el("input");name.placeholder="اسم السائق";name.required=true;const phone=el("input");phone.placeholder="رقم الهاتف";f.append(fieldWrap("اسم السائق",name),fieldWrap("الهاتف",phone));const b=el("button","إضافة السائق","btn primary");b.type="submit";b.style.gridColumn="1/-1";f.appendChild(b);p.appendChild(f);root.appendChild(p);
- const summary=panel("سجل السائقين","عدد حركات النقل المسجلة");const wrap=el("div",null,"tablewrap");const t=el("table");const h=el("thead");const hr=el("tr");["السائق","الهاتف","عدد الطرود المنقولة","حركات الوصول","الإدارة"].forEach(x=>hr.appendChild(el("th",x)));h.appendChild(hr);t.appendChild(h);const body=el("tbody");
- state.drivers.forEach(d=>{const row=el("tr");cell(row,d.name);cell(row,d.phone||"—");cell(row,state.events.filter(e=>e.type==="transport"&&e.driverId===d.id).length);cell(row,state.events.filter(e=>e.type==="arrival"&&e.driverId===d.id).length);const action=el("td");const edit=el("button","تعديل","btn outline small");edit.addEventListener("click",()=>{const n=prompt("اسم السائق:",d.name);if(n===null)return;if(n.trim())d.name=n.trim();const ph=prompt("الهاتف:",d.phone||"");if(ph!==null)d.phone=ph.trim();saveState();render();});action.appendChild(edit);const del=el("button","حذف","btn danger small");del.style.marginRight="5px";const assigned=state.orders.some(o=>o.currentDriverId===d.id);del.disabled=assigned;del.title=assigned?"سائق مرتبط بطرود":"حذف";del.addEventListener("click",()=>{if(assigned)return;if(confirm("حذف السائق؟")){state.drivers=state.drivers.filter(x=>x.id!==d.id);saveState();render();}});action.appendChild(del);row.appendChild(action);body.appendChild(row);});
- if(!body.children.length)emptyRow(body,5,"لا يوجد سائقون مسجلون.");t.appendChild(body);wrap.appendChild(t);summary.appendChild(wrap);root.appendChild(summary);
- f.addEventListener("submit",e=>{e.preventDefault();if(!name.value.trim())return;state.drivers.push({id:uniqueId("DRV"),name:name.value.trim(),phone:phone.value.trim(),active:true,createdAt:now()});saveState();notify("تمت إضافة السائق.");render();});
+async function refreshData(quiet) {
+  if (!profile) return;
+  const jobs = [
+    sb.from("merchants").select("id,name,phone,active,created_at").order("name"),
+    sb.from("pickup_points").select("id,name,address,phone,active,created_at").order("name"),
+    sb.from("drivers").select("id,full_name,phone,active,created_at").order("full_name"),
+    sb.from("parcels").select("id,reference,merchant_id,pickup_point_id,recipient_name,receiver_phone,description,notes,status,assigned_driver_id,fee_mru,delivery_recipient,seal_status,delivered_at,created_at,updated_at").order("created_at",{ascending:false}).limit(500),
+    sb.from("parcel_events").select("id,parcel_id,event_type,from_status,to_status,actor_user_id,driver_id,pickup_point_id,recipient_name,seal_status,details,created_at").order("created_at",{ascending:false}).limit(500),
+    sb.from("settlements").select("id,pickup_point_id,amount_mru,note,recorded_by,created_at").order("created_at",{ascending:false}).limit(500),
+    sb.from("app_settings").select("key,value")
+  ];
+  if (profile.role === "operator") jobs.push(sb.from("profiles").select("user_id,full_name,role,pickup_point_id,driver_id").order("created_at",{ascending:false}));
+  const results = await Promise.all(jobs);
+  const names = ["merchants","points","drivers","parcels","events","settlements","settings"];
+  for (let i=0;i<results.length;i++) {
+    if (results[i].error) {
+      if (!quiet) showError(results[i].error,"تعذر تحميل بيانات قاعدة البيانات.");
+      return;
+    }
+    const val = results[i].data || [];
+    if (i < 6) rows[names[i]] = val;
+    else if (i===6) {
+      const fee = val.find(x=>x.key==="fee_mru");
+      feeMRU = fee ? Number(fee.value) : 30;
+    } else rows.profiles = val;
+  }
+  if (!quiet && screen.querySelector("#appView")) renderPage();
 }
-function pointTotals(){
- return state.points.map(p=>{const delivered=state.orders.filter(o=>o.pointId===p.id&&o.status==="delivered");const gross=delivered.reduce((a,o)=>a+Number(o.feeMRU||0),0);const paid=state.settlements.filter(s=>s.pointId===p.id).reduce((a,s)=>a+Number(s.amount),0);return {point:p,count:delivered.length,gross,paid,balance:Math.max(0,gross-paid)};});
+function connectRealtime() {
+  if (rtChannel) sb.removeChannel(rtChannel);
+  rtChannel = sb.channel("masar-live-" + profile.user_id);
+  ["parcels","parcel_events","settlements","merchants","pickup_points","drivers","profiles","app_settings"].forEach(tbl=>{
+    rtChannel = rtChannel.on("postgres_changes",{event:"*",schema:"public",table:tbl},()=>{
+      clearTimeout(refreshTimer);
+      refreshTimer=setTimeout(async()=>{await refreshData(true); if (screen.querySelector("#appView")) renderPage();},450);
+    });
+  });
+  rtChannel.subscribe();
 }
-function renderAccounts(root){
- root.appendChild(pageHead("الحسابات","مستحقات نقاط الاستلام","تُحتسب العمولة عن الطرود التي تم تسليمها فعلياً فقط. الطرود الجديدة أو المرتجعة أو المتعثرة لا تدخل في الحساب."));
- const totals=pointTotals();const gross=totals.reduce((a,x)=>a+x.gross,0),paid=totals.reduce((a,x)=>a+x.paid,0),balance=totals.reduce((a,x)=>a+x.balance,0);
- const cards=el("div",null,"cards");[["إجمالي المستحق",money(gross)],["المدفوع",money(paid)],["المتبقي",money(balance)],["عمولة الطرد",money(state.feeMRU)]].forEach(x=>{const s=el("div",null,"stat");s.appendChild(el("div",x[0],"stat-top"));s.appendChild(el("strong",x[1]));s.appendChild(el("small","الأوقية الموريتانية MRU"));cards.appendChild(s);});root.appendChild(cards);
- const p=panel("كشف حساب نقاط الاستلام","العمولة مضبوطة عند تسجيل الطرد");const wrap=el("div",null,"tablewrap");const t=el("table");const h=el("thead");const tr=el("tr");["نقطة الاستلام","عدد الطرود المسلّمة","المستحق","المدفوع","الرصيد"].forEach(x=>tr.appendChild(el("th",x)));h.appendChild(tr);t.appendChild(h);const body=el("tbody");totals.forEach(x=>{const r=el("tr");cell(r,x.point.name);cell(r,x.count);cell(r,money(x.gross));cell(r,money(x.paid));cell(r,money(x.balance));body.appendChild(r);});if(!body.children.length)emptyRow(body,5,"أضف نقاط استلام لبدء كشف الحساب.");t.appendChild(body);wrap.appendChild(t);p.appendChild(wrap);root.appendChild(p);
- const settle=panel("تسجيل دفعة إلى نقطة استلام","لا يمكن تسجيل مبلغ أكبر من الرصيد");const f=el("form");f.className="formgrid";const sel=el("select");setOptions(sel,totals.filter(x=>x.balance>0).map(x=>x.point),"اختر النقطة",x=>x.name);const amount=el("input");amount.type="number";amount.min="1";amount.step="1";amount.placeholder="المبلغ بالأوقية";amount.required=true;const note=el("input");note.placeholder="مرجع أو ملاحظة (اختياري)";f.append(fieldWrap("نقطة الاستلام",sel),fieldWrap("المبلغ",amount),fieldWrap("ملاحظة",note));const save=el("button","حفظ التسوية","btn primary");save.type="submit";save.style.gridColumn="1/-1";f.appendChild(save);settle.appendChild(f);root.appendChild(settle);
- const history=panel("سجل التسويات","الدفعات الموثقة");const hist=el("div",null,"tablewrap");const ht=el("table");const hh=el("thead");const htr=el("tr");["النقطة","المبلغ","التاريخ","الملاحظة"].forEach(x=>htr.appendChild(el("th",x)));hh.appendChild(htr);ht.appendChild(hh);const hb=el("tbody");state.settlements.slice().reverse().forEach(s=>{const r=el("tr");cell(r,pointName(s.pointId));cell(r,money(s.amount));cell(r,dateTimeText(s.at));cell(r,s.note||"—");hb.appendChild(r);});if(!hb.children.length)emptyRow(hb,4,"لا توجد تسويات مسجلة.");ht.appendChild(hb);hist.appendChild(ht);history.appendChild(hist);root.appendChild(history);
- f.addEventListener("submit",e=>{e.preventDefault();const pointId=sel.value,amt=Number(amount.value),x=pointTotals().find(a=>a.point.id===pointId);if(!x||!Number.isInteger(amt)||amt<=0||amt>x.balance){notify("المبلغ غير صحيح أو يتجاوز الرصيد المستحق.");return;}state.settlements.push({id:uniqueId("SET"),pointId,amount:amt,note:note.value.trim(),at:now()});saveState();notify("تم تسجيل التسوية.");render();});
+function renderShell() {
+  screen.replaceChildren();
+  const header=el("header",null,"topbar");
+  const brand=el("div",null,"brand");brand.append(el("div","↗","brandmark"));
+  const btext=el("div");btext.append(el("h1","مسار MASAR"),el("small","إدارة الطرود ونقاط الاستلام"));brand.appendChild(btext);
+  header.appendChild(brand);
+  const tools=el("div",null,"top-actions");
+  tools.append(el("span",profile.full_name+" · "+ROLE_LABEL[profile.role],"user-chip"));
+  tools.append(button("تحديث ↻","top-btn",async()=>{await refreshData(false);renderPage();}));
+  tools.append(button("خروج","top-btn",signOut));
+  header.appendChild(tools);screen.appendChild(header);
+  const layout=el("div",null,"layout"),side=el("aside",null,"side");
+  side.appendChild(el("div","القائمة الرئيسية","side-label"));
+  side.appendChild(el("nav",null,"nav"));side.querySelector("nav").id="pageNav";
+  side.appendChild(el("div","مسار — اتصال مركزي آمن","side-note"));
+  const main=el("main",null,"main");main.id="appView";
+  layout.append(side,main);screen.appendChild(layout);
+  renderNav();renderPage();
 }
-function csvSafe(value){let s=String(value??"").replace(/[\r\n]+/g," ");if(/^[\s\u0000-\u001f]*[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';}
-function downloadFile(name,content,type){const blob=new Blob([content],{type});const url=URL.createObjectURL(blob);const a=el("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);}
-function exportJSON(silent){const payload=JSON.stringify(state,null,2);downloadFile("masar-backup-"+new Date().toISOString().slice(0,10)+".json",payload,"application/json;charset=utf-8");if(!silent)notify("تم تنزيل النسخة الاحتياطية.");}
-function exportOrdersCSV(){
- const rows=[["المرجع","رمز التسليم","التاجر","نقطة الاستلام","المستلم","الهاتف","الحالة","السائق","العمولة MRU","تاريخ الإنشاء","تاريخ التسليم"]];
- state.orders.forEach(o=>rows.push([o.ref,o.code,merchantName(o.merchantId),pointName(o.pointId),o.recipient,o.receiverPhone,STATUS_LABELS[o.status],driverName(o.currentDriverId),o.feeMRU,dateTimeText(o.createdAt),o.delivery?dateTimeText(o.delivery.at):""]));
- const csv="\uFEFF"+rows.map(r=>r.map(csvSafe).join(",")).join("\r\n");downloadFile("masar-orders.csv",csv,"text/csv;charset=utf-8");notify("تم تصدير سجل الطرود بصيغة CSV.");
+function navItems() {
+  if (profile.role==="operator") return [
+    ["dashboard","▦","الرئيسية"],["parcels","▤","الطرود"],["add","＋","إضافة طرد"],
+    ["network","⌖","التجار والنقاط"],["drivers","♧","السائقون"],["accounts","◫","المستحقات"],
+    ["events","◷","سجل الأحداث"],["settings","⚙","الإعدادات"]
+  ];
+  if (profile.role==="pickup_point") return [
+    ["dashboard","▦","الرئيسية"],["parcels","▤","طرود النقطة"],["delivery","✓","تأكيد التسليم"],["accounts","◫","الحسابات"]
+  ];
+  return [["dashboard","▦","الرئيسية"],["parcels","▤","طرودي"]];
 }
-function renderSettings(root){
- root.appendChild(pageHead("التحكم","الإعدادات والنسخ الاحتياطي","أدوات صيانة بيانات مسار على هذا الجهاز."));
- const p=panel("إعدادات العمولة","القيمة الجديدة تطبق على الطرود التي تُسجل مستقبلاً فقط");const f=el("form");f.className="formgrid";const fee=el("input");fee.type="number";fee.min="0";fee.step="1";fee.value=String(state.feeMRU);f.appendChild(fieldWrap("عمولة نقطة الاستلام لكل طرد (MRU)",fee));const b=el("button","حفظ العمولة","btn primary");b.type="submit";b.style.alignSelf="end";f.appendChild(b);p.appendChild(f);root.appendChild(p);f.addEventListener("submit",e=>{e.preventDefault();const n=Number(fee.value);if(!Number.isInteger(n)||n<0){notify("أدخل عمولة صحيحة.");return;}state.feeMRU=n;saveState();notify("تم تحديث العمولة للطرود الجديدة.");render();});
- const data=panel("النسخ الاحتياطي والاستعادة","احتفظ بنسخة خارج الهاتف بشكل دوري");const actions=el("div",null,"formactions");const exp=el("button","تنزيل نسخة JSON كاملة","btn primary");exp.addEventListener("click",()=>exportJSON(false));const csv=el("button","تصدير الطرود إلى Excel / CSV","btn outline");csv.addEventListener("click",exportOrdersCSV);actions.append(exp,csv);data.appendChild(actions);
- const importWrap=el("div",null,"field");importWrap.style.marginTop="18px";importWrap.appendChild(el("label","استعادة نسخة JSON"));const file=el("input");file.type="file";file.accept=".json,application/json";file.id="backupFile";importWrap.appendChild(file);const hint=el("div","قبل الاستعادة سيتحقق التطبيق من بنية الملف والرموز والمراجع، وينزّل نسخة من البيانات الحالية. لا تستعد ملفاً من مصدر مجهول.","hint");importWrap.appendChild(hint);data.appendChild(importWrap);root.appendChild(data);
- file.addEventListener("change",()=>{const chosen=file.files&&file.files[0];if(!chosen)return;const reader=new FileReader();reader.onload=()=>{try{const candidate=JSON.parse(String(reader.result||""));if(!validState(candidate)){notify("ملف النسخة غير صالح أو غير متوافق. لم تتغير البيانات.");return;}if(!confirm("سيتم استبدال البيانات الحالية بالنسخة المختارة. هل تريد المتابعة؟"))return;exportJSON(true);state=candidate;saveState();notify("تمت استعادة النسخة الاحتياطية.");render();}catch(err){notify("تعذر قراءة ملف JSON.");}};reader.onerror=()=>notify("تعذر فتح الملف.");reader.readAsText(chosen);file.value="";});
- const info=panel("عن النسخة","إصدار أولي للاختبار");[["الإصدار","0.1.0"],["مكان التخزين","هذا المتصفح على هذا الجهاز"],["البيانات المتزامنة","لا توجد مزامنة سحابية"],["عمولة التسليم الافتراضية",money(state.feeMRU)]].forEach(x=>{const line=el("div",null,"metricline");line.append(el("span",x[0]),el("b",x[1]));info.appendChild(line);});root.appendChild(info);
- const warning=el("div","تنبيه تشغيلي: هذه النسخة مناسبة لتجربة سير العمل على جهاز مركزي واحد. لا تمنح حسابات منفصلة للسائقين أو البقالات، ولا تزامن البيانات بين الهواتف. لا تعتمد عليها وحدها لتشغيل شبكة موزعة قبل إضافة خادم وقواعد صلاحيات ومزامنة واختبارات ميدانية.","notice rednote");root.appendChild(warning);
+function renderNav() {
+  const nav=document.getElementById("pageNav");if(!nav)return;nav.replaceChildren();
+  navItems().forEach(x=>{
+    const b=el("button");b.dataset.page=x[0];b.append(el("span",x[1],"nav-ico"),el("span",x[2]));
+    b.classList.toggle("active",page===x[0]);b.addEventListener("click",()=>go(x[0]));nav.appendChild(b);
+  });
 }
-$("navigation").addEventListener("click",e=>{const b=e.target.closest("[data-page]");if(b)go(b.dataset.page);});
-$("today").textContent=new Intl.DateTimeFormat("ar-MR",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(new Date());
-loadState();render();
+function go(next) { page=next;verifiedDelivery=null;renderNav();renderPage(); }
+function renderPage() {
+  const root=document.getElementById("appView");if(!root)return;root.replaceChildren();
+  const map={dashboard:renderDashboard,parcels:renderParcels,add:renderAddParcel,network:renderNetwork,drivers:renderDrivers,accounts:renderAccounts,events:renderEvents,delivery:renderDelivery,settings:renderSettings};
+  const allowed=navItems().some(x=>x[0]===page);
+  if (!allowed) page="dashboard";
+  (map[page]||renderDashboard)(root);
+}
+function renderDashboard(root) {
+  root.appendChild(pageHead("لوحة المتابعة","مرحباً، "+profile.full_name,"ملخص مباشر لحركة الطرود المسجلة في النظام.",profile.role==="operator"?"＋ طرد جديد":null,()=>go("add")));
+  const counts={};Object.keys(STATUS).forEach(k=>counts[k]=rows.parcels.filter(p=>p.status===k).length);
+  const delivered=counts.delivered||0;
+  const due=rows.parcels.filter(p=>p.status==="delivered").reduce((s,p)=>s+Number(p.fee_mru||0),0);
+  const paid=rows.settlements.reduce((s,x)=>s+Number(x.amount_mru||0),0);
+  const cards=[
+    ["الطرود الظاهرة",rows.parcels.length,"حسب صلاحية حسابك","▤"],
+    ["في النقل",counts.in_transit||0,"بانتظار وصول السائق","⇢"],
+    ["وصلت إلى النقطة",counts.at_point||0,"بانتظار التسليم","⌖"],
+    [profile.role==="operator"?"إجمالي المستحقات":"الطرود المسلّمة",profile.role==="operator"?money(Math.max(0,due-paid)):delivered,profile.role==="operator"?"بعد خصم التسويات":"التسليمات المؤكدة فقط","✓"]
+  ];
+  const cardsEl=el("div",null,"stats");
+  cards.forEach(x=>{const s=el("div",null,"stat");const top=el("div",null,"stat-top");top.append(el("span",x[0]),el("span",x[3],"stat-icon"));s.append(top,el("strong",x[1]),el("small",x[2]));cardsEl.appendChild(s);});
+  root.appendChild(cardsEl);
+  const grid=el("div",null,"grid2");
+  const statPanel=panel("توزيع حالات الطرود","الحالات الحالية");
+  const bars=el("div",null,"bars"),total=Math.max(1,rows.parcels.length);
+  Object.keys(STATUS).forEach(k=>{const r=el("div",null,"bar-row");r.appendChild(el("span",STATUS[k]));const bar=el("div",null,"bar");const i=el("i");i.style.width=((counts[k]||0)/total*100)+"%";bar.appendChild(i);r.append(bar,el("b",counts[k]||0));bars.appendChild(r);});
+  statPanel.appendChild(bars);grid.appendChild(statPanel);
+  const quick=panel("اختصارات","حسب صلاحيتك");
+  const items=profile.role==="operator"?[["إضافة طرد","add"],["إدارة نقاط الاستلام","network"],["تسجيل تسوية","accounts"]]:profile.role==="pickup_point"?[["تأكيد تسليم","delivery"],["كشف حساب النقطة","accounts"]]:[["عرض الطرود المكلف بها","parcels"]];
+  items.forEach(x=>{const b=button(x[0]+" ←","outline",()=>go(x[1]));b.style.width="100%";b.style.justifyContent="space-between";b.style.marginBottom="8px";quick.appendChild(b);});
+  grid.appendChild(quick);root.appendChild(grid);
+  const recent=panel("أحدث الطرود","أحدث 6 سجلات يمكنك الاطلاع عليها");
+  const t=table(["المرجع","التاجر","نقطة الاستلام","الحالة","تاريخ التسجيل"]);
+  rows.parcels.slice().sort(sortNewest).slice(0,6).forEach(p=>{const r=el("tr");td(r,p.reference,"ref");td(r,merchantName(p.merchant_id));td(r,pointName(p.pickup_point_id));const c=el("td");c.appendChild(statusBadge(p.status));r.appendChild(c);td(r,dateTime(p.created_at));t.body.appendChild(r);});
+  if(!t.body.children.length)empty(t.body,5,"لا توجد طرود في حسابك حتى الآن.");
+  recent.appendChild(t.wrap);root.appendChild(recent);
+}
+function renderParcels(root) {
+  root.appendChild(pageHead("حركة الشحنات","سجل الطرود","البيانات المعروضة مقيّدة تلقائياً بدورك في النظام.",profile.role==="operator"?"＋ إضافة طرد":null,()=>go("add")));
+  const p=panel("الطرود",rows.parcels.length+" سجل");
+  const tools=el("div",null,"rowtools"),search=input("search","ابحث بالمرجع أو المستلم أو التاجر...");
+  search.className="search";const filter=select(Object.keys(STATUS).map(k=>({value:k,label:STATUS[k]})),"كل الحالات");filter.className="search";filter.style.maxWidth="190px";
+  tools.append(search,filter);
+  if(profile.role==="operator"){tools.append(button("تصدير CSV","outline",exportCSV));}
+  p.appendChild(tools);
+  const t=table(["المرجع","التاجر","نقطة الاستلام","المستلم","الحالة","السائق","الإجراء"]);
+  t.wrap.style.marginTop="12px";p.appendChild(t.wrap);root.appendChild(p);
+  function fill(){
+    t.body.replaceChildren();
+    const q=search.value.trim().toLowerCase(),f=filter.value;
+    const list=rows.parcels.filter(x=>(!f||x.status===f)&&(!q||[x.reference,x.recipient_name,merchantName(x.merchant_id),pointName(x.pickup_point_id),x.receiver_phone].join(" ").toLowerCase().includes(q)));
+    if(!list.length){empty(t.body,7,"لا توجد نتائج.");return;}
+    list.forEach(x=>{
+      const r=el("tr");td(r,x.reference,"ref");td(r,merchantName(x.merchant_id));td(r,pointName(x.pickup_point_id));td(r,x.recipient_name);
+      const st=el("td");st.appendChild(statusBadge(x.status));r.appendChild(st);td(r,driverName(x.assigned_driver_id));
+      const action=el("td");action.appendChild(parcelActions(x));r.appendChild(action);t.body.appendChild(r);
+    });
+  }
+  search.addEventListener("input",fill);filter.addEventListener("change",fill);fill();
+}
+function parcelActions(parcel) {
+  const box=el("div",null,"rowtools");
+  if(profile.role==="operator" && ["new","returned","problem"].includes(parcel.status)){
+    const driverSel=select(rows.drivers.filter(d=>d.active).map(d=>({value:d.id,label:d.full_name})),"اختر السائق");
+    driverSel.className="search";driverSel.style.minWidth="115px";driverSel.style.maxWidth="145px";box.appendChild(driverSel);
+    box.appendChild(button("تكليف وبدء النقل","soft small",async()=>{
+      if(!driverSel.value){notify("اختر السائق أولاً.");return;}
+      const r=await sb.rpc("assign_parcel_to_driver",{p_parcel_id:parcel.id,p_driver_id:driverSel.value});
+      if(r.error){showError(r.error,"تعذر تكليف السائق.");return;}
+      notify("تم تكليف السائق وتسجيل بدء النقل.");await refreshData(true);renderPage();
+    }));
+    box.appendChild(button("مشكلة","danger small",()=>flagParcel(parcel.id,"problem")));
+  } else if(profile.role==="operator" && parcel.status==="in_transit"){
+    box.appendChild(button("مشكلة","danger small",()=>flagParcel(parcel.id,"problem")));
+    box.appendChild(button("مرتجع","outline small",()=>flagParcel(parcel.id,"returned")));
+  } else if(profile.role==="driver" && parcel.status==="in_transit"){
+    box.appendChild(button("تأكيد الوصول","soft small",async()=>{
+      const r=await sb.rpc("mark_parcel_arrived",{p_parcel_id:parcel.id});
+      if(r.error){showError(r.error,"تعذر تسجيل الوصول.");return;}
+      notify("تم تسجيل وصول الطرد إلى النقطة.");await refreshData(true);renderPage();
+    }));
+    box.appendChild(button("مشكلة","danger small",()=>flagParcel(parcel.id,"problem")));
+    box.appendChild(button("مرتجع","outline small",()=>flagParcel(parcel.id,"returned")));
+  } else if(profile.role==="pickup_point" && parcel.status==="at_point"){
+    box.appendChild(button("تأكيد التسليم","primary small",()=>go("delivery")));
+  } else {
+    box.appendChild(el("span",parcel.status==="delivered"?"مغلق ✓":"—","muted"));
+  }
+  return box;
+}
+async function flagParcel(id,status) {
+  const details=prompt(status==="problem"?"اكتب سبب المشكلة (اختياري):":"اكتب سبب الإرجاع (اختياري):","");
+  if(details===null)return;
+  const r=await sb.rpc("flag_parcel",{p_parcel_id:id,p_target_status:status,p_details:details.trim()});
+  if(r.error){showError(r.error,"تعذر تحديث حالة الطرد.");return;}
+  notify("تم تحديث حالة الطرد.");await refreshData(true);renderPage();
+}
+function randomCode() {
+  const a=new Uint32Array(1);crypto.getRandomValues(a);
+  return String(100000+(a[0]%900000));
+}
+function randomReference() {
+  return "MSR-"+Date.now().toString(36).toUpperCase()+"-"+crypto.randomUUID().slice(0,8).toUpperCase();
+}
+function renderAddParcel(root) {
+  if(profile.role!=="operator"){root.appendChild(el("div","لا تملك صلاحية إضافة الطرود.","notice red"));return;}
+  root.appendChild(pageHead("تسجيل شحنة","إضافة طرد جديد","سيصدر النظام مرجعاً ورمز تسليم فريداً. الرمز يظهر مرة واحدة بعد الحفظ."));
+  if(!rows.merchants.length||!rows.points.length){root.appendChild(el("div","أضف تاجراً ونقطة استلام أولاً من صفحة الشبكة.","notice"));root.appendChild(button("إدارة التجار والنقاط","primary",()=>go("network")));return;}
+  const p=panel("بيانات الشحنة","جميع الحقول ذات النجمة مطلوبة");
+  const f=el("form"),g=el("div",null,"formgrid");
+  const merchant=select(rows.merchants.filter(x=>x.active).map(x=>({value:x.id,label:x.name})),"اختر التاجر");
+  const point=select(rows.points.filter(x=>x.active).map(x=>({value:x.id,label:x.name})),"اختر نقطة الاستلام");
+  const recipient=input("text","اسم المستلم",true),phone=input("tel","+222...",false);
+  const description=input("text","وصف المحتويات",false),notes=el("textarea");notes.placeholder="ملاحظات اختيارية";
+  g.append(field("التاجر *",merchant),field("نقطة الاستلام *",point),field("اسم المستلم *",recipient),field("هاتف المستلم",phone),field("وصف المحتويات",description),field("ملاحظات",notes,true));
+  f.appendChild(g);f.appendChild(el("div","عمولة نقطة الاستلام: "+money(feeMRU)+". لا تُحتسب إلا إذا تم تأكيد التسليم من نقطة الاستلام.","hint"));
+  const actions=el("div",null,"actions"),submit=el("button","حفظ وإنشاء رمز التسليم","btn primary");submit.type="submit";actions.appendChild(submit);f.appendChild(actions);p.appendChild(f);root.appendChild(p);
+  f.addEventListener("submit",async ev=>{
+    ev.preventDefault();if(!merchant.value||!point.value||!recipient.value.trim()){notify("أكمل البيانات المطلوبة.");return;}
+    submit.disabled=true;submit.textContent="جارٍ الحفظ...";
+    const code=randomCode(),reference=randomReference();
+    const r=await sb.rpc("create_parcel",{
+      p_reference:reference,p_delivery_code:code,p_merchant_id:merchant.value,p_pickup_point_id:point.value,
+      p_recipient_name:recipient.value.trim(),p_receiver_phone:phone.value.trim(),
+      p_description:description.value.trim(),p_notes:notes.value.trim(),p_fee_mru:feeMRU,p_driver_id:null
+    });
+    submit.disabled=false;submit.textContent="حفظ وإنشاء رمز التسليم";
+    if(r.error){showError(r.error,"تعذر إنشاء الطرد.");return;}
+    const result=r.data;
+    await refreshData(true);
+    showNewCode(result,merchant.options[merchant.selectedIndex].text,point.options[point.selectedIndex].text);
+  });
+}
+function showNewCode(result,merchant,point) {
+  const root=document.getElementById("appView");root.replaceChildren();
+  root.appendChild(pageHead("تم التسجيل","تم إنشاء الطرد","احفظ رمز التسليم وشاركه مع المستلم عبر وسيلة آمنة."));
+  const p=panel("رمز التسليم — يظهر مرة واحدة","لا يمكن استخراج الرمز لاحقاً من قاعدة البيانات");
+  p.append(el("div","المرجع: "+result.reference,"ref"),el("div",result.delivery_code,"codebox"));
+  const info=el("div",null,"info-grid");
+  [["التاجر",merchant],["النقطة",point],["الحالة","جديد"],["العمولة",money(feeMRU)]].forEach(x=>{const d=el("div",null,"info");d.append(el("small",x[0]),el("b",x[1]));info.appendChild(d);});
+  p.appendChild(info);
+  p.appendChild(el("div","رمز التسليم غير محفوظ كنص مكشوف. إذا أغلقت هذه الصفحة دون نسخه فلن تستطيع استعادته، ويمكن حينها إلغاء الطرد وإنشاء طرد جديد وفق إجراء إداري.","notice"));
+  p.append(button("نسخ بيانات الطرد","primary",()=>copyText("مسار - بيانات الطرد\\nالمرجع: "+result.reference+"\\nرمز التسليم: "+result.delivery_code+"\\nالتاجر: "+merchant+"\\nالنقطة: "+point)));
+  p.append(button("العودة إلى الطرود","outline",()=>go("parcels")));
+  root.appendChild(p);
+}
+function renderDelivery(root) {
+  if(profile.role!=="pickup_point"){root.appendChild(el("div","هذه الشاشة مخصصة لنقطة الاستلام.","notice red"));return;}
+  root.appendChild(pageHead("تسليم محمي","تأكيد تسليم طرد","ابحث برمز المستلم. لا يتم التسليم إلا للطرد الواصل إلى نقطة الاستلام المسندة لحسابك."));
+  root.appendChild(el("div","بعد اعتماد التسليم يصبح سجل الطرد مغلقاً، ويُسجل اسم المستلم وحالة الختم والوقت. لا يمكن إعادة تسليمه مرة ثانية.","notice red"));
+  const p=panel("التحقق من رمز التسليم","أدخل الرمز المكوّن من ستة أرقام");
+  const f=el("form"),code=input("text","000000",true);code.inputMode="numeric";code.maxLength=6;code.pattern="[0-9]{6}";code.className="codebox";code.style.width="100%";code.style.marginBottom="12px";
+  f.append(field("رمز التسليم",code));const submit=el("button","التحقق من الطرد","btn dark");submit.type="submit";f.appendChild(submit);p.appendChild(f);
+  const result=el("div");p.appendChild(result);root.appendChild(p);
+  f.addEventListener("submit",async ev=>{
+    ev.preventDefault();result.replaceChildren();const value=code.value.trim();
+    if(!/^[0-9]{6}$/.test(value)){notify("أدخل ستة أرقام.");return;}
+    submit.disabled=true;submit.textContent="جارٍ التحقق...";
+    const r=await sb.rpc("lookup_delivery_code",{p_delivery_code:value});
+    submit.disabled=false;submit.textContent="التحقق من الطرد";
+    if(r.error){showError(r.error,"لم يتم العثور على الطرد بهذا الرمز.");return;}
+    verifiedDelivery={data:r.data,code:value};
+    const box=el("div",null,"notice green");box.appendChild(el("b","تم العثور على الطرد. راجع البيانات قبل التأكيد."));
+    const info=el("div",null,"info-grid");
+    [["المرجع",r.data.reference],["التاجر",r.data.merchant_name],["النقطة",r.data.pickup_point_name],["المستلم المسجل",r.data.recipient_name]].forEach(x=>{const d=el("div",null,"info");d.append(el("small",x[0]),el("b",x[1]));info.appendChild(d);});
+    box.appendChild(info);result.appendChild(box);
+    const cf=el("form"),actual=input("text","اسم المستلم الفعلي",true),seal=select([{value:"سليم",label:"سليم"},{value:"متضرر",label:"متضرر"},{value:"لا يوجد ختم",label:"لا يوجد ختم"}],"اختر حالة الختم");
+    cf.append(field("اسم الشخص الذي استلم فعلياً",actual),field("حالة الختم",seal));
+    const confirm=el("button","اعتماد التسليم نهائياً","btn primary");confirm.type="submit";cf.appendChild(confirm);result.appendChild(cf);
+    cf.addEventListener("submit",async e=>{
+      e.preventDefault();if(!actual.value.trim()||!seal.value){notify("أكمل اسم المستلم وحالة الختم.");return;}
+      confirm.disabled=true;confirm.textContent="جارٍ اعتماد التسليم...";
+      const done=await sb.rpc("confirm_parcel_delivery",{
+        p_parcel_id:r.data.parcel_id,p_delivery_code:value,p_actual_recipient:actual.value.trim(),p_seal_status:seal.value
+      });
+      if(done.error){confirm.disabled=false;confirm.textContent="اعتماد التسليم نهائياً";showError(done.error,"تعذر اعتماد التسليم.");return;}
+      notify("تم توثيق التسليم. أُغلق الطرد بنجاح.");verifiedDelivery=null;await refreshData(true);go("parcels");
+    });
+  });
+}
+function renderNetwork(root) {
+  if(profile.role!=="operator"){root.appendChild(el("div","لا تملك صلاحية إدارة الشبكة.","notice red"));return;}
+  root.appendChild(pageHead("شبكة التوزيع","التجار ونقاط الاستلام","أضف الجهات التي ترسل الطرود ونقاط الاستلام المتعاقدة معها."));
+  const split=el("div",null,"grid2");
+  const mp=panel("إضافة تاجر","التاجر أو الجهة المرسلة"),mf=el("form"),mn=input("text","اسم التاجر",true),mphone=input("tel","رقم الهاتف");
+  mf.append(field("اسم التاجر *",mn),field("الهاتف",mphone));
+  const mb=el("button","إضافة التاجر","btn primary");mb.type="submit";mf.appendChild(mb);mp.appendChild(mf);split.appendChild(mp);
+  const pp=panel("إضافة نقطة استلام","البقالة أو موقع التسليم"),pf=el("form"),pn=input("text","اسم البقالة أو النقطة",true),addr=input("text","الحي أو العنوان"),pphone=input("tel","رقم الهاتف");
+  pf.append(field("اسم النقطة *",pn),field("العنوان",addr),field("الهاتف",pphone));
+  const pb=el("button","إضافة نقطة استلام","btn primary");pb.type="submit";pf.appendChild(pb);pp.appendChild(pf);split.appendChild(pp);root.appendChild(split);
+  mf.addEventListener("submit",async e=>{e.preventDefault();const r=await sb.from("merchants").insert({name:mn.value.trim(),phone:mphone.value.trim()});if(r.error){showError(r.error,"تعذرت إضافة التاجر.");return;}notify("تمت إضافة التاجر.");await refreshData(true);renderPage();});
+  pf.addEventListener("submit",async e=>{e.preventDefault();const r=await sb.from("pickup_points").insert({name:pn.value.trim(),address:addr.value.trim(),phone:pphone.value.trim()});if(r.error){showError(r.error,"تعذرت إضافة النقطة.");return;}notify("تمت إضافة نقطة الاستلام.");await refreshData(true);renderPage();});
+  const mPanel=panel("التجار",rows.merchants.length+" تاجر"),mg=el("div",null,"entity-grid");
+  rows.merchants.forEach(x=>mg.appendChild(entityCard(x,"merchant")));if(!rows.merchants.length)mg.appendChild(el("div","لا يوجد تجار بعد.","empty"));mPanel.appendChild(mg);root.appendChild(mPanel);
+  const pPanel=panel("نقاط الاستلام",rows.points.length+" نقطة"),pg=el("div",null,"entity-grid");
+  rows.points.forEach(x=>pg.appendChild(entityCard(x,"point")));if(!rows.points.length)pg.appendChild(el("div","لا توجد نقاط استلام بعد.","empty"));pPanel.appendChild(pg);root.appendChild(pPanel);
+}
+function entityCard(item,type) {
+  const c=el("div",null,"entity"),info=el("div");
+  info.appendChild(el("h4",item.name));
+  info.appendChild(el("p",type==="merchant"?(item.phone||"لا يوجد هاتف"):[item.address||"لا يوجد عنوان",item.phone||""].filter(Boolean).join(" · ")));
+  const acts=el("div",null,"entity-actions");
+  acts.append(button("تعديل","outline small",async()=>{
+    const name=prompt("الاسم:",item.name);if(name===null)return;if(!name.trim()){notify("الاسم مطلوب.");return;}
+    const updates={name:name.trim()};
+    if(type==="merchant"){const phone=prompt("الهاتف:",item.phone||"");if(phone===null)return;updates.phone=phone.trim();}
+    else{const address=prompt("العنوان:",item.address||"");if(address===null)return;const phone=prompt("الهاتف:",item.phone||"");if(phone===null)return;updates.address=address.trim();updates.phone=phone.trim();}
+    const res=await sb.from(type==="merchant"?"merchants":"pickup_points").update(updates).eq("id",item.id);
+    if(res.error){showError(res.error,"تعذر تعديل البيانات.");return;}notify("تم التعديل.");await refreshData(true);renderPage();
+  }));
+  acts.append(button("حذف","danger small",async()=>{
+    if(!confirm("حذف "+item.name+"؟ لا يمكن حذف جهة مرتبطة بطرد."))return;
+    const res=await sb.from(type==="merchant"?"merchants":"pickup_points").delete().eq("id",item.id);
+    if(res.error){showError(res.error,"تعذر الحذف؛ ربما توجد طرود مرتبطة بهذه الجهة.");return;}notify("تم الحذف.");await refreshData(true);renderPage();
+  }));
+  c.append(info,acts);return c;
+}
+function renderDrivers(root) {
+  if(profile.role!=="operator"){root.appendChild(el("div","لا تملك صلاحية إدارة السائقين.","notice red"));return;}
+  root.appendChild(pageHead("فريق التوصيل","السائقون","أضف السائقين ثم أنشئ لهم حسابات دخول بدور سائق من الإعدادات."));
+  const p=panel("إضافة سائق","بيانات الاتصال"),f=el("form"),name=input("text","اسم السائق",true),phone=input("tel","رقم الهاتف");
+  f.append(field("اسم السائق *",name),field("الهاتف",phone));const add=el("button","إضافة السائق","btn primary");add.type="submit";f.appendChild(add);p.appendChild(f);root.appendChild(p);
+  f.addEventListener("submit",async e=>{e.preventDefault();const r=await sb.from("drivers").insert({full_name:name.value.trim(),phone:phone.value.trim()});if(r.error){showError(r.error,"تعذرت إضافة السائق.");return;}notify("تمت إضافة السائق.");await refreshData(true);renderPage();});
+  const list=panel("قائمة السائقين",rows.drivers.length+" سائق"),wrap=el("div",null,"entity-grid");
+  rows.drivers.forEach(d=>{
+    const c=el("div",null,"entity"),i=el("div");i.append(el("h4",d.full_name),el("p",d.phone||"لا يوجد هاتف"));
+    const a=el("div",null,"entity-actions");
+    a.append(button("تعديل","outline small",async()=>{const n=prompt("اسم السائق:",d.full_name);if(n===null)return;if(!n.trim())return;const ph=prompt("الهاتف:",d.phone||"");if(ph===null)return;const r=await sb.from("drivers").update({full_name:n.trim(),phone:ph.trim()}).eq("id",d.id);if(r.error){showError(r.error);return;}await refreshData(true);renderPage();}));
+    a.append(button("حذف","danger small",async()=>{if(!confirm("حذف السائق؟"))return;const r=await sb.from("drivers").delete().eq("id",d.id);if(r.error){showError(r.error,"تعذر حذف السائق؛ ربما هو مرتبط بطرود.");return;}await refreshData(true);renderPage();}));
+    c.append(i,a);wrap.appendChild(c);
+  });
+  if(!rows.drivers.length)wrap.appendChild(el("div","لا يوجد سائقون مسجلون.","empty"));list.appendChild(wrap);root.appendChild(list);
+}
+function totalsByPoint() {
+  return rows.points.map(point=>{
+    const parcels=rows.parcels.filter(p=>p.pickup_point_id===point.id&&p.status==="delivered");
+    const gross=parcels.reduce((s,p)=>s+Number(p.fee_mru||0),0);
+    const paid=rows.settlements.filter(x=>x.pickup_point_id===point.id).reduce((s,x)=>s+Number(x.amount_mru||0),0);
+    return {point,count:parcels.length,gross,paid,balance:Math.max(0,gross-paid)};
+  });
+}
+function renderAccounts(root) {
+  root.appendChild(pageHead("الحسابات","مستحقات نقاط الاستلام","تُحتسب العمولة على الطرود المسلّمة فعلياً فقط، وتُخصم التسويات المسجلة."));
+  const totals=totalsByPoint(),gross=totals.reduce((s,x)=>s+x.gross,0),paid=totals.reduce((s,x)=>s+x.paid,0),balance=Math.max(0,gross-paid);
+  const cards=el("div",null,"stats");
+  [["المستحق",money(gross)],["المدفوع",money(paid)],["المتبقي",money(balance)],["العمولة لكل طرد",money(feeMRU)]].forEach(x=>{const c=el("div",null,"stat");c.append(el("div",x[0],"stat-top"),el("strong",x[1]),el("small","الأوقية الموريتانية"));cards.appendChild(c);});root.appendChild(cards);
+  const p=panel("كشف حساب النقاط","عمولة الطرد المسلّم فقط"),t=table(["نقطة الاستلام","الطرود المسلّمة","المستحق","المدفوع","الرصيد"]);
+  totals.forEach(x=>{const r=el("tr");td(r,x.point.name);td(r,x.count);td(r,money(x.gross));td(r,money(x.paid));td(r,money(x.balance));t.body.appendChild(r);});
+  if(!totals.length)empty(t.body,5,"لا توجد نقاط استلام بعد.");p.appendChild(t.wrap);root.appendChild(p);
+  if(profile.role==="operator"){
+    const s=panel("تسجيل تسوية","لا يمكن تجاوز الرصيد المستحق"),f=el("form"),point=select(totals.filter(x=>x.balance>0).map(x=>({value:x.point.id,label:x.point.name+" — "+money(x.balance)})),"اختر النقطة"),amount=input("number","المبلغ MRU",true),note=input("text","ملاحظة أو مرجع");
+    amount.min="1";amount.step="1";f.append(field("نقطة الاستلام",point),field("المبلغ",amount),field("ملاحظة",note));const save=el("button","تسجيل الدفعة","btn primary");save.type="submit";f.appendChild(save);s.appendChild(f);root.appendChild(s);
+    f.addEventListener("submit",async e=>{e.preventDefault();const r=await sb.rpc("record_settlement",{p_pickup_point_id:point.value,p_amount_mru:Number(amount.value),p_note:note.value.trim()});if(r.error){showError(r.error,"تعذر تسجيل التسوية.");return;}notify("تم تسجيل التسوية.");await refreshData(true);renderPage();});
+  }
+  const h=panel("سجل التسويات","الدفعات المسجلة"),ht=table(["النقطة","المبلغ","التاريخ","الملاحظة"]);
+  rows.settlements.forEach(x=>{const r=el("tr");td(r,pointName(x.pickup_point_id));td(r,money(x.amount_mru));td(r,dateTime(x.created_at));td(r,x.note||"—");ht.body.appendChild(r);});
+  if(!ht.body.children.length)empty(ht.body,4,"لا توجد تسويات.");h.appendChild(ht.wrap);root.appendChild(h);
+}
+function renderEvents(root) {
+  if(profile.role!=="operator"){root.appendChild(el("div","لا تملك صلاحية الاطلاع على سجل الأحداث العام.","notice red"));return;}
+  root.appendChild(pageHead("التدقيق","سجل حركة الطرود","كل تغيير أساسي في حالة الطرد يُسجل مع الفاعل والوقت."));
+  const p=panel("أحدث الأحداث",rows.events.length+" حدث"),t=table(["المرجع","الحدث","من","إلى","السائق","وقت الحدث","التفاصيل"]);
+  const labels={created:"إنشاء",transport_started:"بدء النقل",arrived:"وصول",delivered:"تسليم",problem:"مشكلة",returned:"مرتجع"};
+  rows.events.forEach(e=>{const parcel=rows.parcels.find(x=>x.id===e.parcel_id);const r=el("tr");td(r,parcel?parcel.reference:"—","ref");td(r,labels[e.event_type]||e.event_type);td(r,STATUS[e.from_status]||"—");td(r,STATUS[e.to_status]||e.to_status);td(r,driverName(e.driver_id));td(r,dateTime(e.created_at));td(r,e.details||"—");t.body.appendChild(r);});
+  if(!t.body.children.length)empty(t.body,7,"لا توجد أحداث بعد.");p.appendChild(t.wrap);root.appendChild(p);
+}
+function renderSettings(root) {
+  if(profile.role!=="operator"){root.appendChild(el("div","لا تملك صلاحية الإعدادات.","notice red"));return;}
+  root.appendChild(pageHead("إدارة النظام","الإعدادات والصلاحيات","اضبط العمولة، وأسند حسابات الدخول إلى واحد من الأدوار الثلاثة."));
+  const s=panel("العمولة الافتراضية","تُطبّق على الطرود الجديدة فقط"),f=el("form"),fee=input("number","العمولة MRU",true);fee.value=String(feeMRU);fee.min="0";fee.step="1";f.append(field("عمولة نقطة الاستلام لكل طرد",fee));const save=el("button","حفظ العمولة","btn primary");save.type="submit";f.appendChild(save);s.appendChild(f);root.appendChild(s);
+  f.addEventListener("submit",async e=>{e.preventDefault();const n=Number(fee.value);if(!Number.isInteger(n)||n<0){notify("أدخل مبلغاً صحيحاً.");return;}const r=await sb.from("app_settings").upsert({key:"fee_mru",value:String(n),updated_at:new Date().toISOString()},{onConflict:"key"});if(r.error){showError(r.error,"تعذر حفظ العمولة.");return;}feeMRU=n;notify("تم تحديث عمولة الطرود الجديدة.");});
+  const users=panel("إسناد الأدوار","أضف حساباً موجوداً في Supabase Auth باستخدام معرّف المستخدم (UUID)"),uf=el("form"),uuid=input("text","Auth User ID / UUID",true),uname=input("text","الاسم الظاهر",true);
+  const role=select([{value:"operator",label:ROLE_LABEL.operator},{value:"pickup_point",label:ROLE_LABEL.pickup_point},{value:"driver",label:ROLE_LABEL.driver}],"اختر الدور");
+  const point=select(rows.points.map(x=>({value:x.id,label:x.name})),"اختر نقطة الاستلام");
+  const driver=select(rows.drivers.map(x=>({value:x.id,label:x.full_name})),"اختر السائق");
+  const pointWrap=field("نقطة الاستلام",point),driverWrap=field("السائق",driver);pointWrap.classList.add("hidden");driverWrap.classList.add("hidden");
+  role.addEventListener("change",()=>{pointWrap.classList.toggle("hidden",role.value!=="pickup_point");driverWrap.classList.toggle("hidden",role.value!=="driver");});
+  uf.append(field("معرّف المستخدم من Supabase Auth",uuid),field("الاسم",uname),field("الدور",role),pointWrap,driverWrap);
+  const saveUser=el("button","حفظ صلاحية الحساب","btn primary");saveUser.type="submit";uf.appendChild(saveUser);users.appendChild(uf);
+  users.appendChild(el("div","أنشئ المستخدم أولاً في Supabase → Authentication → Users، ثم انسخ UUID هنا. لا تشارك كلمة المرور مع أحد.","hint"));root.appendChild(users);
+  uf.addEventListener("submit",async e=>{
+    e.preventDefault();if(!role.value){notify("اختر الدور.");return;}
+    const args={p_user_id:uuid.value.trim(),p_full_name:uname.value.trim(),p_role:role.value,p_pickup_point_id:role.value==="pickup_point"?point.value:null,p_driver_id:role.value==="driver"?driver.value:null};
+    if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(args.p_user_id)){notify("معرّف المستخدم ليس UUID صحيحاً.");return;}
+    if(role.value==="pickup_point"&&!point.value){notify("اختر نقطة الاستلام.");return;}
+    if(role.value==="driver"&&!driver.value){notify("اختر السائق.");return;}
+    const r=await sb.rpc("set_profile_role",args);if(r.error){showError(r.error,"تعذر حفظ صلاحية المستخدم.");return;}
+    notify("تم إسناد الدور للحساب.");await refreshData(true);renderPage();
+  });
+  const list=panel("الحسابات المسندة",rows.profiles.length+" حساب"),t=table(["الاسم","الدور","الارتباط"]);
+  rows.profiles.forEach(x=>{const r=el("tr");td(r,x.full_name);td(r,ROLE_LABEL[x.role]||x.role);td(r,x.role==="pickup_point"?pointName(x.pickup_point_id):x.role==="driver"?driverName(x.driver_id):"إدارة النظام");t.body.appendChild(r);});
+  if(!t.body.children.length)empty(t.body,3,"لا توجد حسابات مسندة.");list.appendChild(t.wrap);root.appendChild(list);
+  root.appendChild(el("div","مفتاح واجهة التطبيق المستخدم هو Publishable Key محدود. لا تضع أي Secret أو service_role key في هذا المستودع أو في المتصفح. حماية البيانات الفعلية تنفذها سياسات RLS في قاعدة البيانات.","notice green"));
+}
+function csvSafe(value) {
+  let s=String(value??"").replace(/[\r\n]+/g," ");
+  if(/^[\s\u0000-\u001f]*[=+\-@]/.test(s))s="'"+s;
+  return '"'+s.replace(/"/g,'""')+'"';
+}
+function exportCSV() {
+  const data=[["المرجع","التاجر","نقطة الاستلام","المستلم","الهاتف","الحالة","السائق","العمولة MRU","تاريخ التسجيل","وقت التسليم"]];
+  rows.parcels.forEach(p=>data.push([p.reference,merchantName(p.merchant_id),pointName(p.pickup_point_id),p.recipient_name,p.receiver_phone,STATUS[p.status],driverName(p.assigned_driver_id),p.fee_mru,dateTime(p.created_at),dateTime(p.delivered_at)]));
+  const blob=new Blob(["\uFEFF"+data.map(r=>r.map(csvSafe).join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"});
+  const url=URL.createObjectURL(blob),a=el("a");a.href=url;a.download="masar-parcels.csv";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);notify("تم تصدير CSV.");
+}
+async function init() {
+  if (!window.supabase || !window.supabase.createClient) {
+    renderLogin("تعذر تحميل مكتبة الاتصال. تحقق من الإنترنت ثم أعد تحميل الصفحة.");return;
+  }
+  const {data,error}=await sb.auth.getSession();
+  if (error) {renderLogin("تعذر التحقق من جلسة الدخول.");return;}
+  if (data.session) await startSession(data.session); else renderLogin();
+  sb.auth.onAuthStateChange((event,nextSession)=>{
+    if(event==="SIGNED_OUT"){session=null;profile=null;renderLogin();}
+  });
+}
+init();
 if("serviceWorker" in navigator){navigator.serviceWorker.register("./sw.js").catch(()=>{});}
 </script>
 </body>
